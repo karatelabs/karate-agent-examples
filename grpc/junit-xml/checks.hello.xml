@@ -1,54 +1,54 @@
-<testsuite name="gRPC — unary, streaming, metadata and the error path" tests="6" failures="0" time="0.737" skipped="0"><testcase classname="checks.hello" name="unary — one request, one response" time="0.656"><system-out>* session = karate.channel(&apos;grpc&apos;)
-* = &apos;/proto/hello.proto&apos;
-* = &apos;HelloService&apos;
-* = &apos;Hello&apos;
-* session.send({ name: &apos;John&apos; })
-* session.pop() == { message: &apos;hello John&apos; }
+<testsuite name="gRPC — unary, streaming, metadata and the error path" tests="6" failures="0" time="1.042" skipped="0"><testcase classname="checks.hello" name="unary — one request, one response" time="0.914"><system-out>* def session = karate.channel(&apos;grpc&apos;) .................................... passed
+* session.proto = &apos;/proto/hello.proto&apos; .................................... passed
+* session.service = &apos;HelloService&apos; ........................................ passed
+* session.method = &apos;Hello&apos; ................................................ passed
+* session.send({ name: &apos;John&apos; }) .......................................... passed
+* match session.pop() == { message: &apos;hello John&apos; } ........................ passed
 </system-out></testcase>
-<testcase classname="checks.hello" name="request metadata, and reading the response metadata back" time="0.013"><system-out>* session = karate.channel(&apos;grpc&apos;)
-* = &apos;/proto/hello.proto&apos;
-* = &apos;HelloService&apos;
-* = &apos;Hello&apos;
-* = { authorization: &apos;secret&apos; }
-* session.send({ name: &apos;Smith&apos; })
-* session.pop() == { message: &apos;hello Smith&apos; }
-* session.metadataResponse contains { &apos;authorization-response&apos;: &apos;secret-response&apos; }
+<testcase classname="checks.hello" name="request metadata, and reading the response metadata back" time="0.026"><system-out>* def session = karate.channel(&apos;grpc&apos;) .................................... passed
+* session.proto = &apos;/proto/hello.proto&apos; .................................... passed
+* session.service = &apos;HelloService&apos; ........................................ passed
+* session.method = &apos;Hello&apos; ................................................ passed
+* session.metadata = { authorization: &apos;secret&apos; } .......................... passed
+* session.send({ name: &apos;Smith&apos; }) ......................................... passed
+* match session.pop() == { message: &apos;hello Smith&apos; } ....................... passed
+* match session.metadataResponse contains { &apos;authorization-response&apos;: &apos;secret-response&apos; } . passed
 </system-out></testcase>
-<testcase classname="checks.hello" name="the error path — an empty name is rejected" time="0.012"><system-out>* session = karate.channel(&apos;grpc&apos;)
-* = &apos;/proto/hello.proto&apos;
-* = &apos;HelloService&apos;
-* = &apos;Hello&apos;
-* session.send({ name: &apos;&apos; })
-* session.collect() == []
-* session.status == &apos;INVALID_ARGUMENT&apos;
+<testcase classname="checks.hello" name="the error path — an empty name is rejected" time="0.02"><system-out>* def session = karate.channel(&apos;grpc&apos;) .................................... passed
+* session.proto = &apos;/proto/hello.proto&apos; .................................... passed
+* session.service = &apos;HelloService&apos; ........................................ passed
+* session.method = &apos;Hello&apos; ................................................ passed
+* session.send({ name: &apos;&apos; }) .............................................. passed
+* match session.collect() == [] ........................................... passed
+* match session.status == &apos;INVALID_ARGUMENT&apos; .............................. passed
 </system-out></testcase>
-<testcase classname="checks.hello" name="server streaming — collect a known number of responses" time="0.015"><system-out>* session = karate.channel(&apos;grpc&apos;)
-* = &apos;/proto/hello.proto&apos;
-* = &apos;HelloService&apos;
-* = &apos;LotsOfReplies&apos;
-* = 3
-* session.send({ name: &apos;John&apos; })
-* session.collect() == [{ message: &apos;hello John 1&apos; }, { message: &apos;hello John 2&apos; }, { message: &apos;hello John 3&apos; }]
+<testcase classname="checks.hello" name="server streaming — collect a known number of responses" time="0.021"><system-out>* def session = karate.channel(&apos;grpc&apos;) .................................... passed
+* session.proto = &apos;/proto/hello.proto&apos; .................................... passed
+* session.service = &apos;HelloService&apos; ........................................ passed
+* session.method = &apos;LotsOfReplies&apos; ........................................ passed
+* session.count = 3 ....................................................... passed
+* session.send({ name: &apos;John&apos; }) .......................................... passed
+* match session.collect() == [{ message: &apos;hello John 1&apos; }, { message: &apos;hello John 2&apos; }, { message: &apos;hello John 3&apos; }] . passed
 </system-out></testcase>
-<testcase classname="checks.hello" name="client streaming — many requests, one response" time="0.008"><system-out>* session = karate.channel(&apos;grpc&apos;)
-* = &apos;/proto/hello.proto&apos;
-* = &apos;HelloService&apos;
-* = &apos;LotsOfGreetings&apos;
-* = true
-* session.send({ name: &apos;John&apos; })
-* session.send({ name: &apos;Smith&apos; })
-* session.flush()
-* session.pop() == { message: &apos;hello [John, Smith]&apos; }
+<testcase classname="checks.hello" name="client streaming — many requests, one response" time="0.012"><system-out>* def session = karate.channel(&apos;grpc&apos;) .................................... passed
+* session.proto = &apos;/proto/hello.proto&apos; .................................... passed
+* session.service = &apos;HelloService&apos; ........................................ passed
+* session.method = &apos;LotsOfGreetings&apos; ...................................... passed
+* session.stream = true ................................................... passed
+* session.send({ name: &apos;John&apos; }) .......................................... passed
+* session.send({ name: &apos;Smith&apos; }) ......................................... passed
+* session.flush() ......................................................... passed
+* match session.pop() == { message: &apos;hello [John, Smith]&apos; } ............... passed
 </system-out></testcase>
-<testcase classname="checks.hello" name="bidirectional streaming — a response per request on one open stream" time="0.013"><system-out>* session = karate.channel(&apos;grpc&apos;)
-* = &apos;/proto/hello.proto&apos;
-* = &apos;HelloService&apos;
-* = &apos;BidiHello&apos;
-* = true
-* = 3
-* session.send({ name: &apos;John&apos; })
-* session.send({ name: &apos;Smith&apos; })
-* session.send({ name: &apos;Jane&apos; })
-* session.collect() ==
+<testcase classname="checks.hello" name="bidirectional streaming — a response per request on one open stream" time="0.015"><system-out>* def session = karate.channel(&apos;grpc&apos;) .................................... passed
+* session.proto = &apos;/proto/hello.proto&apos; .................................... passed
+* session.service = &apos;HelloService&apos; ........................................ passed
+* session.method = &apos;BidiHello&apos; ............................................ passed
+* session.stream = true ................................................... passed
+* session.count = 3 ....................................................... passed
+* session.send({ name: &apos;John&apos; }) .......................................... passed
+* session.send({ name: &apos;Smith&apos; }) ......................................... passed
+* session.send({ name: &apos;Jane&apos; }) .......................................... passed
+* match session.collect() == .............................................. passed
 </system-out></testcase>
 </testsuite>

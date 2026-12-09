@@ -1,27 +1,27 @@
-<testsuite name="WebSocket — raw text and JSON against the echo server" tests="3" failures="0" time="0.189" skipped="0"><testcase classname="checks.echo" name="send text, read it back" time="0.146"><system-out>* wsUrl = &apos;ws://localhost:8090/echo&apos;
-* session = karate.channel(&apos;websocket&apos;)
-* = wsUrl
-* session.start()
-* session.send(&apos;hello&apos;)
-* session.pop() == &apos;hello&apos;
+<testsuite name="WebSocket — raw text and JSON against the echo server" tests="3" failures="0" time="0.279" skipped="0"><testcase classname="checks.echo" name="send text, read it back" time="0.218"><system-out>* def wsUrl = &apos;ws://localhost:8090/echo&apos; .................................. passed
+* def session = karate.channel(&apos;websocket&apos;) ............................... passed
+* session.url = wsUrl ..................................................... passed
+* session.start() ......................................................... passed
+* session.send(&apos;hello&apos;) ................................................... passed
+* match session.pop() == &apos;hello&apos; .......................................... passed
 </system-out></testcase>
-<testcase classname="checks.echo" name="JSON in, JSON out" time="0.017"><system-out>* wsUrl = &apos;ws://localhost:8090/echo&apos;
-* JsonTextCodec = Java.type(&apos;io.karatelabs.ext.websocket.JsonTextCodec&apos;)
-* session = karate.channel(&apos;websocket&apos;)
-* = wsUrl
-* = new JsonTextCodec()
-* session.start()
-* session.send({ type: &apos;ping&apos;, seq: 1 })
-* session.pop() == { type: &apos;ping&apos;, seq: 1 }
+<testcase classname="checks.echo" name="JSON in, JSON out" time="0.023"><system-out>* def wsUrl = &apos;ws://localhost:8090/echo&apos; .................................. passed
+* def JsonTextCodec = Java.type(&apos;io.karatelabs.ext.websocket.JsonTextCodec&apos;) . passed
+* def session = karate.channel(&apos;websocket&apos;) ............................... passed
+* session.url = wsUrl ..................................................... passed
+* session.codec = new JsonTextCodec() ..................................... passed
+* session.start() ......................................................... passed
+* session.send({ type: &apos;ping&apos;, seq: 1 }) .................................. passed
+* match session.pop() == { type: &apos;ping&apos;, seq: 1 } ......................... passed
 </system-out></testcase>
-<testcase classname="checks.echo" name="collect a stream of messages" time="0.008"><system-out>* wsUrl = &apos;ws://localhost:8090/echo&apos;
-* session = karate.channel(&apos;websocket&apos;)
-* = wsUrl
-* = 3
-* session.start()
-* session.send(&apos;a&apos;)
-* session.send(&apos;b&apos;)
-* session.send(&apos;c&apos;)
-* session.collect() == [&apos;a&apos;, &apos;b&apos;, &apos;c&apos;]
+<testcase classname="checks.echo" name="collect a stream of messages" time="0.011"><system-out>* def wsUrl = &apos;ws://localhost:8090/echo&apos; .................................. passed
+* def session = karate.channel(&apos;websocket&apos;) ............................... passed
+* session.url = wsUrl ..................................................... passed
+* session.count = 3 ....................................................... passed
+* session.start() ......................................................... passed
+* session.send(&apos;a&apos;) ....................................................... passed
+* session.send(&apos;b&apos;) ....................................................... passed
+* session.send(&apos;c&apos;) ....................................................... passed
+* match session.collect() == [&apos;a&apos;, &apos;b&apos;, &apos;c&apos;] .............................. passed
 </system-out></testcase>
 </testsuite>

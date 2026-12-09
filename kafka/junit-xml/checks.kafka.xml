@@ -1,65 +1,65 @@
-<testsuite name="Kafka — produce and consume, as JSON and as Avro" tests="4" failures="0" time="7.32" skipped="0"><testcase classname="checks.kafka" name="JSON round-trip — no schema registry needed" time="1.77"><system-out>* channel = karate.channel(&apos;kafka&apos;)
-* consumer = channel.consumer()
-* = &apos;json-topic&apos;
-* = 1
-* consumer.start()
-* producer = channel.producer()
-* = &apos;json-topic&apos;
-* = &apos;k1&apos;
-* = { message: &apos;hello&apos;, n: 42 }
-* producer.send()
-* record = consumer.pop()
-* record.key == &apos;k1&apos;
-* record.value == { message: &apos;hello&apos;, n: 42 }
+<testsuite name="Kafka — produce and consume, as JSON and as Avro" tests="4" failures="0" time="7.824" skipped="0"><testcase classname="checks.kafka" name="JSON round-trip — no schema registry needed" time="2.099"><system-out>* def channel = karate.channel(&apos;kafka&apos;) ................................... passed
+* def consumer = channel.consumer() ....................................... passed
+* consumer.topic = &apos;json-topic&apos; ........................................... passed
+* consumer.count = 1 ...................................................... passed
+* consumer.start() ........................................................ passed
+* def producer = channel.producer() ....................................... passed
+* producer.topic = &apos;json-topic&apos; ........................................... passed
+* producer.key = &apos;k1&apos; ..................................................... passed
+* producer.value = { message: &apos;hello&apos;, n: 42 } ............................ passed
+* producer.send() ......................................................... passed
+* def record = consumer.pop() ............................................. passed
+* match record.key == &apos;k1&apos; ................................................ passed
+* match record.value == { message: &apos;hello&apos;, n: 42 } ....................... passed
 </system-out></testcase>
-<testcase classname="checks.kafka" name="message headers, and reading them back" time="1.06"><system-out>* channel = karate.channel(&apos;kafka&apos;)
-* consumer = channel.consumer()
-* = &apos;json-topic&apos;
-* = 1
-* consumer.start()
-* producer = channel.producer()
-* = &apos;json-topic&apos;
-* = &apos;k2&apos;
-* = { source: &apos;karate&apos;, tenant: &apos;acme&apos; }
-* = { message: &apos;with headers&apos; }
-* producer.send()
-* record = consumer.pop()
-* record.headers contains { source: &apos;karate&apos;, tenant: &apos;acme&apos; }
+<testcase classname="checks.kafka" name="message headers, and reading them back" time="1.07"><system-out>* def channel = karate.channel(&apos;kafka&apos;) ................................... passed
+* def consumer = channel.consumer() ....................................... passed
+* consumer.topic = &apos;json-topic&apos; ........................................... passed
+* consumer.count = 1 ...................................................... passed
+* consumer.start() ........................................................ passed
+* def producer = channel.producer() ....................................... passed
+* producer.topic = &apos;json-topic&apos; ........................................... passed
+* producer.key = &apos;k2&apos; ..................................................... passed
+* producer.headers = { source: &apos;karate&apos;, tenant: &apos;acme&apos; } ................. passed
+* producer.value = { message: &apos;with headers&apos; } ............................ passed
+* producer.send() ......................................................... passed
+* def record = consumer.pop() ............................................. passed
+* match record.headers contains { source: &apos;karate&apos;, tenant: &apos;acme&apos; } ...... passed
 </system-out></testcase>
-<testcase classname="checks.kafka" name="Avro round-trip through the Schema Registry" time="1.359"><system-out>* channel = karate.channel(&apos;kafka&apos;)
-* channel.register({ name: &apos;hello&apos;, path: &apos;/hello.avsc&apos; })
-* consumer = channel.consumer()
-* = &apos;avro-topic&apos;
-* = 1
-* = &apos;hello&apos;
-* consumer.start()
-* producer = channel.producer()
-* = &apos;avro-topic&apos;
-* = &apos;hello&apos;
-* = { message: &apos;hello&apos;, status: &apos;NEW&apos;, info: { first: 1, second: true } }
-* producer.send()
-* consumer.pop().value == { message: &apos;hello&apos;, status: &apos;NEW&apos;, info: { first: 1, second: true } }
+<testcase classname="checks.kafka" name="Avro round-trip through the Schema Registry" time="1.489"><system-out>* def channel = karate.channel(&apos;kafka&apos;) ................................... passed
+* channel.register({ name: &apos;hello&apos;, path: &apos;/hello.avsc&apos; }) ................ passed
+* def consumer = channel.consumer() ....................................... passed
+* consumer.topic = &apos;avro-topic&apos; ........................................... passed
+* consumer.count = 1 ...................................................... passed
+* consumer.schema = &apos;hello&apos; ............................................... passed
+* consumer.start() ........................................................ passed
+* def producer = channel.producer() ....................................... passed
+* producer.topic = &apos;avro-topic&apos; ........................................... passed
+* producer.schema = &apos;hello&apos; ............................................... passed
+* producer.value = { message: &apos;hello&apos;, status: &apos;NEW&apos;, info: { first: 1, second: true } } . passed
+* producer.send() ......................................................... passed
+* match consumer.pop().value == { message: &apos;hello&apos;, status: &apos;NEW&apos;, info: { first: 1, second: true } } . passed
 </system-out></testcase>
-<testcase classname="checks.kafka" name="consume several messages, and filter which ones count" time="1.101"><system-out>* channel = karate.channel(&apos;kafka&apos;)
-* consumer = channel.consumer()
-* = &apos;json-topic&apos;
-* = 2
-* = 10000
-* = x =&gt; x.key != &apos;skip-me&apos;
-* consumer.start()
-* producer = channel.producer()
-* = &apos;json-topic&apos;
-* = &apos;skip-me&apos;
-* = { n: 0 }
-* producer.send()
-* = &apos;first&apos;
-* = { n: 1 }
-* producer.send()
-* = &apos;second&apos;
-* = { n: 2 }
-* producer.send()
-* records = consumer.collect()
-* records[0].key == &apos;first&apos;
-* records[1].key == &apos;second&apos;
+<testcase classname="checks.kafka" name="consume several messages, and filter which ones count" time="1.106"><system-out>* def channel = karate.channel(&apos;kafka&apos;) ................................... passed
+* def consumer = channel.consumer() ....................................... passed
+* consumer.topic = &apos;json-topic&apos; ........................................... passed
+* consumer.count = 2 ...................................................... passed
+* consumer.timeout = 10000 ................................................ passed
+* consumer.filter = x =&gt; x.key != &apos;skip-me&apos; ............................... passed
+* consumer.start() ........................................................ passed
+* def producer = channel.producer() ....................................... passed
+* producer.topic = &apos;json-topic&apos; ........................................... passed
+* producer.key = &apos;skip-me&apos; ................................................ passed
+* producer.value = { n: 0 } ............................................... passed
+* producer.send() ......................................................... passed
+* producer.key = &apos;first&apos; .................................................. passed
+* producer.value = { n: 1 } ............................................... passed
+* producer.send() ......................................................... passed
+* producer.key = &apos;second&apos; ................................................. passed
+* producer.value = { n: 2 } ............................................... passed
+* producer.send() ......................................................... passed
+* def records = consumer.collect() ........................................ passed
+* match records[0].key == &apos;first&apos; ......................................... passed
+* match records[1].key == &apos;second&apos; ........................................ passed
 </system-out></testcase>
 </testsuite>
