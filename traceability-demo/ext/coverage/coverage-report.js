@@ -78,10 +78,10 @@ document.addEventListener('alpine:init', function () {
       get readyState() { var r = this.readiness; return r ? (r.state || (r.ready ? 'READY' : 'NOT_READY')) : ''; },
       // a plain-language headline for the auditor (not the raw READY/CONDITIONAL/NOT_READY token)
       readyWord: function () {
-        return { READY: 'Ready to ship', CONDITIONAL: 'Ship with caution', NOT_READY: 'Not ready to ship' }[this.readyState] || '';
+        return { READY: 'Ready to ship', CONDITIONAL: 'Ship with caution', NOT_READY: 'Not ready to ship', NOT_CHECKED: 'Not checked' }[this.readyState] || '';
       },
       readyClass: function () {
-        return { READY: 'k-sc-ready', CONDITIONAL: 'k-sc-conditional', NOT_READY: 'k-sc-block' }[this.readyState] || '';
+        return { READY: 'k-sc-ready', CONDITIONAL: 'k-sc-conditional', NOT_READY: 'k-sc-block', NOT_CHECKED: 'k-sc-conditional' }[this.readyState] || '';
       },
       // the canonical one-line reason (kept verbatim — single source with the RTM verdict)
       readyVerdict: function () { return (this.readiness && this.readiness.verdict) || ''; },
@@ -285,13 +285,22 @@ document.addEventListener('alpine:init', function () {
         });
       },
       // ── error-path (outcome) row helpers (D228b) ──────────────────────────────────────────────────
-      // every status the wire actually produced for this item, across protocols
+      // every outcome the wire actually produced for this item: its outcome ids where its provider's matcher
+      // names them (wsdl.md §3 — `output`, `fault:<name>`), else the protocol's statuses
       observedStatuses: function (it) {
+        if (it.outcomes) return Object.keys(it.outcomes);
         var out = [];
         ['statusCodes', 'grpcStatuses', 'kafkaStatuses'].forEach(function (k) {
           if (it[k]) Object.keys(it[k]).forEach(function (s) { out.push(String(s)); });
         });
         return out;
+      },
+      // the Outcomes header's tooltip: outcome ids join the vocabulary only when a listed item carries them
+      get outcomesTip() {
+        var ids = (this.data.items || []).some(function (i) { return i.outcomes; });
+        return 'the error-path (sad-path) grade — ' + (ids
+          ? 'statuses or outcomes (an operation\'s output or a declared fault) the wire actually produced, and any the contract declares that no run ever produced'
+          : 'statuses the wire actually produced, and any response codes the spec declares that no run ever produced');
       },
       // declared response codes no run ever produced — the honest spec-side gap
       neverProduced: function (it) { return (it.outcome && it.outcome.declaredUntested) || []; },
@@ -535,24 +544,20 @@ document.addEventListener('alpine:init', function () {
         }).join(' · ');
       },
 
-      // the source family for a row (openapi/grpc/kafka/rules/req) — an item carries its source
-      // *namespace*, so map it back to the declared type; keys the badge on protocol, not a renamed ns.
-      srcType: function (it) {
-        var ns = it.source, list = this.sources || [];
+      // the per-source summary a row belongs to — an item carries its source *namespace*
+      srcOf: function (it) {
+        var list = this.sources || [];
         for (var i = 0; i < list.length; i++) {
-          if (list[i].namespace === ns) return list[i].type;
+          if (list[i].namespace === it.source) return list[i];
         }
-        return ns;
+        return {};
       },
-      // protocol-kind badge for the API-operation sources whose operation name IS already the row label
-      // (grpc `RatingService/Rate`, a kafka topic) — the badge adds the protocol, not a redundant echo.
-      // openapi is exempt: its GET/POST verb is NOT in the label (just the path), so it keeps the verb badge.
-      protoBadge: function (it) {
-        var t = this.srcType(it);
-        if (t === 'grpc') return 'GRPC';
-        if (t === 'kafka') return 'KAFKA';
-        if (t === 'mcp') return 'MCP';
-        return '';
+      // the protocol badge the source's provider names (wsdl.md §8), for sources whose operation name IS
+      // already the row label (grpc `RatingService/Rate`); none ⇒ the row keeps its verb badge (openapi).
+      protoBadge: function (it) { return this.srcOf(it).badge || ''; },
+      protoTip: function (it) {
+        var b = this.protoBadge(it);
+        return b === 'GRPC' ? 'gRPC service' : b === 'KAFKA' ? 'Kafka topic' : b + ' ' + (this.srcOf(it).unit || 'items');
       },
       // labels
       label: function (it) {

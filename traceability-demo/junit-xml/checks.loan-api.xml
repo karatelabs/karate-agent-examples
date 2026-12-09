@@ -1,12 +1,12 @@
-<testsuite name="Loan Decision API agrees with the personal-loan rules, per scenario" tests="7" failures="0" time="0.437" skipped="0"><testcase classname="checks.loan-api" name="decline-low-score — credit score below 580 declines" time="0.237"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.426Z
-1 &gt; POST http://localhost:44707/decisions
+<testsuite name="Loan Decision API agrees with the personal-loan rules, per scenario" tests="7" failures="0" time="0.253" skipped="0"><testcase classname="checks.loan-api" name="decline-low-score — credit score below 580 declines" time="0.146"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.641Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 118
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -19,8 +19,8 @@ request: 2026-11-27T11:19:05.426Z
   &quot;existingCustomer&quot;: false
 }
 
-response: 58ms
-1 &lt; 200 POST http://localhost:44707/decisions
+response: 30ms
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 68
@@ -32,22 +32,22 @@ response: 58ms
   &quot;monthlyPayment&quot;: 200
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.loan-api" name="decline-high-dti — DTI over 50% declines" time="0.032"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.513Z
-1 &gt; POST http://localhost:44707/decisions
+<testcase classname="checks.loan-api" name="decline-high-dti — DTI over 50% declines" time="0.016"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.689Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 118
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -60,8 +60,8 @@ request: 2026-11-27T11:19:05.513Z
   &quot;existingCustomer&quot;: false
 }
 
-response: 9ms
-1 &lt; 200 POST http://localhost:44707/decisions
+response: 6ms
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 66
@@ -73,22 +73,22 @@ response: 9ms
   &quot;monthlyPayment&quot;: 2500
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.loan-api" name="review-score-band — score 580-669 routes to review" time="0.019"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.548Z
-1 &gt; POST http://localhost:44707/decisions
+<testcase classname="checks.loan-api" name="review-score-band — score 580-669 routes to review" time="0.014"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.707Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 119
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -101,8 +101,8 @@ request: 2026-11-27T11:19:05.548Z
   &quot;existingCustomer&quot;: false
 }
 
-response: 4ms
-1 &lt; 200 POST http://localhost:44707/decisions
+response: 3ms
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 72
@@ -114,22 +114,22 @@ response: 4ms
   &quot;monthlyPayment&quot;: 200
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.loan-api" name="review-dti-band — DTI 40-50% routes to review" time="0.027"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.572Z
-1 &gt; POST http://localhost:44707/decisions
+<testcase classname="checks.loan-api" name="review-dti-band — DTI 40-50% routes to review" time="0.014"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.723Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 119
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -142,8 +142,8 @@ request: 2026-11-27T11:19:05.572Z
   &quot;existingCustomer&quot;: false
 }
 
-response: 4ms
-1 &lt; 200 POST http://localhost:44707/decisions
+response: 3ms
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 73
@@ -155,22 +155,22 @@ response: 4ms
   &quot;monthlyPayment&quot;: 1250
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.loan-api" name="approve-prime — prime, low DTI, auto-approves at 6.5%" time="0.024"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.602Z
-1 &gt; POST http://localhost:44707/decisions
+<testcase classname="checks.loan-api" name="approve-prime — prime, low DTI, auto-approves at 6.5%" time="0.014"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.740Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 119
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -183,8 +183,8 @@ request: 2026-11-27T11:19:05.602Z
   &quot;existingCustomer&quot;: false
 }
 
-response: 6ms
-1 &lt; 200 POST http://localhost:44707/decisions
+response: 4ms
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 73
@@ -196,22 +196,22 @@ response: 6ms
   &quot;monthlyPayment&quot;: 200
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.loan-api" name="approve-midband — 660-719 band, low DTI, auto-approve at 9.9%" time="0.034"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.630Z
-1 &gt; POST http://localhost:44707/decisions
+<testcase classname="checks.loan-api" name="approve-midband — 660-719 band, low DTI, auto-approve at 9.9%" time="0.013"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.757Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 119
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -224,8 +224,8 @@ request: 2026-11-27T11:19:05.630Z
   &quot;existingCustomer&quot;: false
 }
 
-response: 5ms
-1 &lt; 200 POST http://localhost:44707/decisions
+response: 3ms
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 73
@@ -237,22 +237,22 @@ response: 5ms
   &quot;monthlyPayment&quot;: 200
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.loan-api" name="approve-loyalty — existing customer loyalty discount" time="0.022"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* baseUrl
-* app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; }
-Given &apos;decisions&apos;
-And app
-When post
-request: 2026-11-27T11:19:05.669Z
-1 &gt; POST http://localhost:44707/decisions
+<testcase classname="checks.loan-api" name="approve-loyalty — existing customer loyalty discount" time="0.012"><properties><property name="req" value="3/ac1"/><property name="req" value="4/ac1"/><property name="req" value="5/ac1"/><property name="req" value="6/ac1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def app = { creditScore: &apos;#(__row.creditScore)&apos;, annualIncome: &apos;#(__row.annualIncome)&apos;, loanAmount: &apos;#(__row.loanAmount)&apos;, termMonths: &apos;#(__row.termMonths)&apos;, monthlyDebt: &apos;#(__row.monthlyDebt)&apos;, existingCustomer: &apos;#(__row.existingCustomer)&apos; } . passed
+Given path &apos;decisions&apos; .................................................... passed
+And request app ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:28.772Z
+1 &gt; POST http://localhost:41321/decisions
 1 &gt; Content-Type: application/json; charset=UTF-8
-1 &gt; Host: localhost:44707
+1 &gt; Host: localhost:41321
 1 &gt; Content-Length: 118
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
@@ -266,7 +266,7 @@ request: 2026-11-27T11:19:05.669Z
 }
 
 response: 3ms
-1 &lt; 200 POST http://localhost:44707/decisions
+1 &lt; 200 POST http://localhost:41321/decisions
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 72
@@ -278,11 +278,11 @@ response: 3ms
   &quot;monthlyPayment&quot;: 200
 }
 
-Then 200
-* check = Rule.execute(&apos;personal-loan&apos;, __row)
-* oracle = check.output
-And response.decision == oracle.decision
-And response.apr == oracle.apr
-* if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;)
+Then status 200 ........................................................... passed
+* def check = Rule.execute(&apos;personal-loan&apos;, __row) ........................ passed
+* def oracle = check.output ............................................... passed
+And match response.decision == oracle.decision ............................ passed
+And match response.apr == oracle.apr ...................................... passed
+* eval if (__row._id != &apos;approve-loyalty&apos;) check.verify(true, &apos;the Loan Decision API agrees with the personal-loan rules&apos;) . passed
 </system-out></testcase>
 </testsuite>
