@@ -1,9 +1,9 @@
-<testsuite name="Stonebridge Fleet Auto - rating checks." tests="22" failures="0" time="0.535" skipped="0"><testcase classname="checks.rating" name="baseline-suburban-mixed - mixed 5-vehicle suburban fleet - no adjustments" time="0.03"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.546Z
+<testsuite name="Stonebridge Fleet Auto - rating checks." tests="22" failures="0" time="0.675" skipped="0"><testcase classname="checks.rating" name="baseline-suburban-mixed - mixed 5-vehicle suburban fleet - no adjustments" time="0.032"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.398Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -50,19 +50,19 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.553Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.408Z
 2 &gt; POST http://localhost:8090/quotes/Q-100013/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 7ms
+response: 9ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100013/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -89,19 +89,19 @@ response: 7ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="urban-all-classes - one of each class, urban relativities" time="0.035"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.574Z
+<testcase classname="checks.rating" name="urban-all-classes - one of each class, urban relativities" time="0.035"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.438Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -148,19 +148,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.583Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.445Z
 2 &gt; POST http://localhost:8090/quotes/Q-100014/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 15ms
+response: 10ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100014/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -187,19 +187,19 @@ response: 15ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="rural-all-classes - one of each class, rural relativities" time="0.027"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.611Z
+<testcase classname="checks.rating" name="rural-all-classes - one of each class, rural relativities" time="0.033"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.472Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -219,7 +219,7 @@ request: 2026-11-27T11:19:12.611Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 4ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -246,19 +246,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.618Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.482Z
 2 &gt; POST http://localhost:8090/quotes/Q-100015/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 10ms
+response: 11ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100015/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -285,19 +285,19 @@ response: 10ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="declined-young-driver - youngest driver exactly 23 - declined" time="0.023"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.639Z
+<testcase classname="checks.rating" name="declined-young-driver - youngest driver exactly 23 - declined" time="0.026"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.507Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -344,19 +344,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.648Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.513Z
 2 &gt; POST http://localhost:8090/quotes/Q-100016/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
+response: 9ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100016/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -383,19 +383,19 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="rated-driver-24 - youngest driver 24 - just above the exclusion" time="0.022"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.664Z
+<testcase classname="checks.rating" name="rated-driver-24 - youngest driver 24 - just above the exclusion" time="0.031"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.538Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -415,7 +415,7 @@ request: 2026-11-27T11:19:12.664Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 4ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -442,19 +442,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.669Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.547Z
 2 &gt; POST http://localhost:8090/quotes/Q-100017/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 8ms
+response: 9ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100017/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -481,19 +481,19 @@ response: 8ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="declined-out-of-state - regular out-of-state operations - declined" time="0.02"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.687Z
+<testcase classname="checks.rating" name="declined-out-of-state - regular out-of-state operations - declined" time="0.032"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.572Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -540,19 +540,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.692Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.580Z
 2 &gt; POST http://localhost:8090/quotes/Q-100018/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 7ms
+response: 12ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100018/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -579,19 +579,19 @@ response: 7ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="new-drivers-at-2 - average experience exactly 2 - surcharge factor 1.15" time="0.02"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.710Z
+<testcase classname="checks.rating" name="new-drivers-at-2 - average experience exactly 2 - surcharge factor 1.15" time="0.034"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.608Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -611,7 +611,7 @@ request: 2026-11-27T11:19:12.710Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -638,19 +638,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.715Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.615Z
 2 &gt; POST http://localhost:8090/quotes/Q-100019/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 7ms
+response: 14ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100019/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -677,19 +677,19 @@ response: 7ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="no-adjust-at-3 - average experience 3 - no adjustment" time="0.021"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.732Z
+<testcase classname="checks.rating" name="no-adjust-at-3 - average experience 3 - no adjustment" time="0.028"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.644Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -736,19 +736,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.738Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.651Z
 2 &gt; POST http://localhost:8090/quotes/Q-100020/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 6ms
+response: 8ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100020/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -775,19 +775,19 @@ response: 6ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="no-adjust-at-8 - average experience exactly 8 - no adjustment" time="0.021"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.754Z
+<testcase classname="checks.rating" name="no-adjust-at-8 - average experience exactly 8 - no adjustment" time="0.03"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.676Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -834,19 +834,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.761Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.684Z
 2 &gt; POST http://localhost:8090/quotes/Q-100021/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 6ms
+response: 9ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100021/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -873,19 +873,19 @@ response: 6ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="seasoned-at-9 - average experience 9 - credit factor 0.8" time="0.021"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.776Z
+<testcase classname="checks.rating" name="seasoned-at-9 - average experience 9 - credit factor 0.8" time="0.026"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.709Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -905,7 +905,7 @@ request: 2026-11-27T11:19:12.776Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -932,19 +932,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.783Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.716Z
 2 &gt; POST http://localhost:8090/quotes/Q-100022/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 7ms
+response: 8ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100022/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -971,19 +971,19 @@ response: 7ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="fleet-of-6-no-discount - 6 vehicles - below the fleet-size threshold" time="0.026"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.799Z
+<testcase classname="checks.rating" name="fleet-of-6-no-discount - 6 vehicles - below the fleet-size threshold" time="0.029"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.738Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1003,7 +1003,7 @@ request: 2026-11-27T11:19:12.799Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 4ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1030,19 +1030,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.807Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.745Z
 2 &gt; POST http://localhost:8090/quotes/Q-100023/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 9ms
+response: 10ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100023/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1069,19 +1069,19 @@ response: 9ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="fleet-of-7-discount - 7 vehicles - 11% fleet-size discount" time="0.021"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.827Z
+<testcase classname="checks.rating" name="fleet-of-7-discount - 7 vehicles - 11% fleet-size discount" time="0.027"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.770Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1101,7 +1101,7 @@ request: 2026-11-27T11:19:12.827Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1128,19 +1128,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.832Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.779Z
 2 &gt; POST http://localhost:8090/quotes/Q-100024/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 7ms
+response: 8ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100024/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1167,19 +1167,19 @@ response: 7ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="safety-credit - recognized safety program - 15% credit" time="0.022"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.851Z
+<testcase classname="checks.rating" name="safety-credit - recognized safety program - 15% credit" time="0.024"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.799Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1199,7 +1199,7 @@ request: 2026-11-27T11:19:12.851Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 4ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1226,19 +1226,19 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.858Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.806Z
 2 &gt; POST http://localhost:8090/quotes/Q-100025/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 6ms
+response: 7ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100025/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1265,19 +1265,19 @@ response: 6ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="both-reductions-stack - 7 vehicles plus safety program - 26% additive" time="0.022"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.876Z
+<testcase classname="checks.rating" name="both-reductions-stack - 7 vehicles plus safety program - 26% additive" time="0.034"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.835Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1297,7 +1297,7 @@ request: 2026-11-27T11:19:12.876Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 1ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1324,12 +1324,12 @@ response: 1ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.881Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.842Z
 2 &gt; POST http://localhost:8090/quotes/Q-100026/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
@@ -1363,19 +1363,19 @@ response: 6ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="one-claim - one chargeable claim - 17% surcharge" time="0.022"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.898Z
+<testcase classname="checks.rating" name="one-claim - one chargeable claim - 17% surcharge" time="0.027"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.864Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1422,12 +1422,12 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.904Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.872Z
 2 &gt; POST http://localhost:8090/quotes/Q-100027/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
@@ -1461,19 +1461,19 @@ response: 8ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="claims-3-under-cap - three claims - 51%, under the 60% cap" time="0.018"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.923Z
+<testcase classname="checks.rating" name="claims-3-under-cap - three claims - 51%, under the 60% cap" time="0.023"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.891Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1520,19 +1520,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.927Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.898Z
 2 &gt; POST http://localhost:8090/quotes/Q-100028/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
+response: 7ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100028/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1559,19 +1559,19 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="claims-4-capped - four claims - raw 68% capped at 60%" time="0.017"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.940Z
+<testcase classname="checks.rating" name="claims-4-capped - four claims - raw 68% capped at 60%" time="0.021"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.917Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1591,7 +1591,7 @@ request: 2026-11-27T11:19:12.940Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1618,19 +1618,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.945Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.924Z
 2 &gt; POST http://localhost:8090/quotes/Q-100029/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
+response: 6ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100029/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1657,19 +1657,19 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="claims-surcharge-on-precredit-base - claims with safety credit - surcharge computed on pre-credit premium" time="0.02"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.961Z
+<testcase classname="checks.rating" name="claims-surcharge-on-precredit-base - claims with safety credit - surcharge computed on pre-credit premium" time="0.021"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.940Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1716,19 +1716,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.967Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.946Z
 2 &gt; POST http://localhost:8090/quotes/Q-100030/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
+response: 6ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100030/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1755,19 +1755,19 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="min-premium-floor - small rural seasoned fleet with safety credit - floored at 390" time="0.027"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:12.989Z
+<testcase classname="checks.rating" name="min-premium-floor - small rural seasoned fleet with safety credit - floored at 390" time="0.024"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.965Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1814,12 +1814,12 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:12.994Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.972Z
 2 &gt; POST http://localhost:8090/quotes/Q-100031/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
@@ -1853,19 +1853,19 @@ response: 6ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="rated-just-under-referral - 19 heavy trucks urban - final premium under 29000" time="0.017"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:13.010Z
+<testcase classname="checks.rating" name="rated-just-under-referral - 19 heavy trucks urban - final premium under 29000" time="0.021"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.989Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1885,7 +1885,7 @@ request: 2026-11-27T11:19:13.010Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1912,19 +1912,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:13.015Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:25.996Z
 2 &gt; POST http://localhost:8090/quotes/Q-100032/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 4ms
+response: 6ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100032/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1951,19 +1951,19 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="referred-over-threshold - 20 heavy trucks urban - final premium over 29000, referred" time="0.017"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:13.029Z
+<testcase classname="checks.rating" name="referred-over-threshold - 20 heavy trucks urban - final premium over 29000, referred" time="0.022"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:26.013Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1983,7 +1983,7 @@ request: 2026-11-27T11:19:13.029Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 3ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -2010,19 +2010,19 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:13.034Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:26.019Z
 2 &gt; POST http://localhost:8090/quotes/Q-100033/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
+response: 6ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100033/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -2049,19 +2049,19 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.rating" name="hazmat-carried - hazmat cargo carried - no effect per current guide (FLEET-OQ-001)" time="0.016"><system-out>* baseUrl
-* check = Rule.execute(&apos;rating&apos;, __row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:13.046Z
+<testcase classname="checks.rating" name="hazmat-carried - hazmat cargo carried - no effect per current guide (FLEET-OQ-001)" time="0.024"><system-out>* url baseUrl ............................................................. passed
+* def check = Rule.execute(&apos;rating&apos;, __row) ............................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:26.037Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -2081,7 +2081,7 @@ request: 2026-11-27T11:19:13.046Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 2ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -2108,19 +2108,19 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:13.052Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:26.043Z
 2 &gt; POST http://localhost:8090/quotes/Q-100034/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 4ms
+response: 7ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100034/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -2147,11 +2147,11 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.reason == check.output.reason
-And response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;)
-* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.reason == check.output.reason .......................... passed
+And match response.ratingDate == (check.outcome == &apos;declined&apos; ? null : &apos;#string&apos;) . passed
+* check.verify(true, &apos;mock POST /quotes/{id}/rate matches the rating rulebook&apos;) . passed
 </system-out></testcase>
 </testsuite>

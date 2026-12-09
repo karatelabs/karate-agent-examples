@@ -1,13 +1,13 @@
-<testsuite name="Stonebridge Fleet Auto - quote lifecycle checks (SOT-prose section 5)." tests="15" failures="0" time="1.116" skipped="0"><testcase classname="checks.lifecycle" name="a valid submission is recorded and awaits rating" time="0.313"><properties><property name="req" value="FLEET-001/1"/><property name="req" value="FLEET-010/1"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:10.996Z
+<testsuite name="Stonebridge Fleet Auto - quote lifecycle checks (SOT-prose section 5)." tests="15" failures="0" time="1.534" skipped="0"><testcase classname="checks.lifecycle" name="a valid submission is recorded and awaits rating" time="0.418"><properties><property name="req" value="FLEET-001/1"/><property name="req" value="FLEET-010/1"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.236Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -27,7 +27,7 @@ request: 2026-11-27T11:19:10.996Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 57ms
+response: 64ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -54,18 +54,18 @@ response: 57ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-And response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
-* id = response.id
-Given &apos;quotes&apos;, id
-When get
-request: 2026-11-27T11:19:11.074Z
+Then status 201 ........................................................... passed
+And match response == { id: &apos;#string&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id ................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:13:23.340Z
 2 &gt; GET http://localhost:8090/quotes/Q-100001
 2 &gt; Host: localhost:8090
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 4ms
+response: 6ms
 2 &lt; 200 GET http://localhost:8090/quotes/Q-100001
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -92,19 +92,19 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response == { id: &apos;#(id)&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null }
+Then status 200 ........................................................... passed
+And match response == { id: &apos;#(id)&apos;, status: &apos;submitted&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: null, ratingDate: null, policyNumber: null } . passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="a submission with no vehicles is rejected as invalid input, not priced" time="0.052"><properties><property name="req" value="FLEET-001/2"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* noVehicles = karate.merge(Rule.execute(&apos;rating&apos;, validSubmission).input, { vans: 0, lightTrucks: 0, heavyTrucks: 0 })
-Given &apos;quotes&apos;
-And noVehicles
-When post
-request: 2026-11-27T11:19:11.131Z
+<testcase classname="checks.lifecycle" name="a submission with no vehicles is rejected as invalid input, not priced" time="0.054"><properties><property name="req" value="FLEET-001/2"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def noVehicles = karate.merge(Rule.execute(&apos;rating&apos;, validSubmission).input, { vans: 0, lightTrucks: 0, heavyTrucks: 0 }) . passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request noVehicles .................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.399Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -124,7 +124,7 @@ request: 2026-11-27T11:19:11.131Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 5ms
+response: 9ms
 1 &lt; 400 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -135,19 +135,19 @@ response: 5ms
   &quot;message&quot;: &quot;a submission must include at least one vehicle&quot;
 }
 
-Then 400
-And response == { error: &apos;no_vehicles&apos;, message: &apos;#string&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;no_vehicles&apos;, message: &apos;#string&apos; } ........ passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="a submission with a field outside its documented domain is rejected" time="0.046"><properties><property name="req" value="FLEET-001/3"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* base = Rule.execute(&apos;rating&apos;, validSubmission).input
-Given &apos;quotes&apos;
-And karate.merge(base, { territory: &apos;offshore&apos; })
-When post
-request: 2026-11-27T11:19:11.169Z
+<testcase classname="checks.lifecycle" name="a submission with a field outside its documented domain is rejected" time="0.074"><properties><property name="req" value="FLEET-001/3"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def base = Rule.execute(&apos;rating&apos;, validSubmission).input ................ passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request karate.merge(base, { territory: &apos;offshore&apos; }) ................. passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.458Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -167,7 +167,7 @@ request: 2026-11-27T11:19:11.169Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 4ms
+response: 7ms
 1 &lt; 400 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -178,14 +178,14 @@ response: 4ms
   &quot;message&quot;: &quot;territory is outside its documented domain&quot;
 }
 
-Then 400
-And response == { error: &apos;invalid_input&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;
-And karate.merge(base, { claimsCount: 7 })
-When post
-request: 2026-11-27T11:19:11.177Z
+Then status 400 ........................................................... passed
+And match response == { error: &apos;invalid_input&apos;, message: &apos;#string&apos; } ...... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request karate.merge(base, { claimsCount: 7 }) ........................ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.473Z
 2 &gt; POST http://localhost:8090/quotes
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 193
 2 &gt; Connection: keep-alive
@@ -203,7 +203,7 @@ request: 2026-11-27T11:19:11.177Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 4ms
 2 &lt; 400 POST http://localhost:8090/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -214,14 +214,14 @@ response: 3ms
   &quot;message&quot;: &quot;claimsCount is outside its documented domain&quot;
 }
 
-Then 400
-And response == { error: &apos;invalid_input&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;
-And karate.merge(base, { youngestDriverAge: 17 })
-When post
-request: 2026-11-27T11:19:11.184Z
+Then status 400 ........................................................... passed
+And match response == { error: &apos;invalid_input&apos;, message: &apos;#string&apos; } ...... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request karate.merge(base, { youngestDriverAge: 17 }) ................. passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.485Z
 3 &gt; POST http://localhost:8090/quotes
-3 &gt; Content-Type: application/json
+3 &gt; Content-Type: application/json; charset=UTF-8
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 193
 3 &gt; Connection: keep-alive
@@ -239,7 +239,7 @@ request: 2026-11-27T11:19:11.184Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 2ms
+response: 4ms
 3 &lt; 400 POST http://localhost:8090/quotes
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -250,19 +250,19 @@ response: 2ms
   &quot;message&quot;: &quot;youngestDriverAge is outside its documented domain&quot;
 }
 
-Then 400
-And response == { error: &apos;invalid_input&apos;, message: &apos;#string&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;invalid_input&apos;, message: &apos;#string&apos; } ...... passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="rating prices the quote per the rating rules and stamps the rating date" time="0.051"><properties><property name="req" value="FLEET-010/2"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.211Z
+<testcase classname="checks.lifecycle" name="rating prices the quote per the rating rules and stamps the rating date" time="0.082"><properties><property name="req" value="FLEET-010/2"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.526Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -282,7 +282,7 @@ request: 2026-11-27T11:19:11.211Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 5ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -309,12 +309,12 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-02-01&apos;) == &apos;2026-02-01&apos;
-request: 2026-11-27T11:19:11.219Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-02-01&apos;) == &apos;2026-02-01&apos; ............................ passed
+request: 2026-12-09T12:13:23.539Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -323,7 +323,7 @@ request: 2026-11-27T11:19:11.219Z
   &quot;today&quot;: &quot;2026-02-01&quot;
 }
 
-response: 8ms
+response: 13ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -333,16 +333,16 @@ response: 8ms
   &quot;today&quot;: &quot;2026-02-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.228Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.555Z
 3 &gt; POST http://localhost:8090/quotes/Q-100002/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 12ms
+response: 19ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100002/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -369,23 +369,23 @@ response: 12ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == check.outcome
-And response.premium == check.output.premium
-And response.ratingDate == &apos;2026-02-01&apos;
-* check.verify(true, &apos;rating a submitted quote priced it per the rulebook and stamped the rating date&apos;)
+Then status 200 ........................................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+And match response.ratingDate == &apos;2026-02-01&apos; ............................. passed
+* check.verify(true, &apos;rating a submitted quote priced it per the rulebook and stamped the rating date&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="rating an excluded risk (young driver) records the decline with no premium" time="0.052"><properties><property name="req" value="FLEET-002/1"/><property name="req" value="FLEET-002/3"/><property name="req" value="FLEET-010/2"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* row = rowById(&apos;declined-young-driver&apos;)
-* check = Rule.execute(&apos;rating&apos;, row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.277Z
+<testcase classname="checks.lifecycle" name="rating an excluded risk (young driver) records the decline with no premium" time="0.063"><properties><property name="req" value="FLEET-002/1"/><property name="req" value="FLEET-002/3"/><property name="req" value="FLEET-010/2"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def row = rowById(&apos;declined-young-driver&apos;) .............................. passed
+* def check = Rule.execute(&apos;rating&apos;, row) ................................. passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.607Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -405,7 +405,7 @@ request: 2026-11-27T11:19:11.277Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 4ms
+response: 6ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -432,18 +432,18 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.285Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.620Z
 2 &gt; POST http://localhost:8090/quotes/Q-100003/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 10ms
+response: 23ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100003/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -470,23 +470,23 @@ response: 10ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response == { id: &apos;#(id)&apos;, status: &apos;declined&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: &apos;#string&apos;, ratingDate: null, policyNumber: null }
-And response.status == check.outcome
-And response.reason == check.output.reason
-* check.verify(true, &apos;the mock declined the young-driver fleet exactly as the rulebook rules&apos;)
+Then status 200 ........................................................... passed
+And match response == { id: &apos;#(id)&apos;, status: &apos;declined&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: &apos;#string&apos;, ratingDate: null, policyNumber: null } . passed
+And match response.status == check.outcome ................................ passed
+And match response.reason == check.output.reason .......................... passed
+* check.verify(true, &apos;the mock declined the young-driver fleet exactly as the rulebook rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="rating a fleet with out-of-state operations records the decline with no premium" time="0.038"><properties><property name="req" value="FLEET-002/2"/><property name="req" value="FLEET-002/3"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* row = rowById(&apos;declined-out-of-state&apos;)
-* check = Rule.execute(&apos;rating&apos;, row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.318Z
+<testcase classname="checks.lifecycle" name="rating a fleet with out-of-state operations records the decline with no premium" time="0.052"><properties><property name="req" value="FLEET-002/2"/><property name="req" value="FLEET-002/3"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def row = rowById(&apos;declined-out-of-state&apos;) .............................. passed
+* def check = Rule.execute(&apos;rating&apos;, row) ................................. passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.673Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -506,7 +506,7 @@ request: 2026-11-27T11:19:11.318Z
   &quot;outOfStateOperations&quot;: true
 }
 
-response: 4ms
+response: 5ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -533,18 +533,18 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.325Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.685Z
 2 &gt; POST http://localhost:8090/quotes/Q-100004/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 10ms
+response: 15ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100004/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -571,22 +571,22 @@ response: 10ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response == { id: &apos;#(id)&apos;, status: &apos;declined&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: &apos;#string&apos;, ratingDate: null, policyNumber: null }
-And response.reason == check.output.reason
-* check.verify(true, &apos;the mock declined the out-of-state fleet exactly as the rulebook rules&apos;)
+Then status 200 ........................................................... passed
+And match response == { id: &apos;#(id)&apos;, status: &apos;declined&apos;, submission: &apos;#(check.input)&apos;, premium: null, reason: &apos;#string&apos;, ratingDate: null, policyNumber: null } . passed
+And match response.reason == check.output.reason .......................... passed
+* check.verify(true, &apos;the mock declined the out-of-state fleet exactly as the rulebook rules&apos;) . passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="a declined quote is terminal - it can be neither re-rated nor bound" time="0.054"><properties><property name="req" value="FLEET-010/3"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* row = rowById(&apos;declined-young-driver&apos;)
-* check = Rule.execute(&apos;rating&apos;, row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.360Z
+<testcase classname="checks.lifecycle" name="a declined quote is terminal - it can be neither re-rated nor bound" time="0.067"><properties><property name="req" value="FLEET-010/3"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def row = rowById(&apos;declined-young-driver&apos;) .............................. passed
+* def check = Rule.execute(&apos;rating&apos;, row) ................................. passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.729Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -606,7 +606,7 @@ request: 2026-11-27T11:19:11.360Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 5ms
+response: 6ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -633,18 +633,18 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.370Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.741Z
 2 &gt; POST http://localhost:8090/quotes/Q-100005/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 12ms
+response: 13ms
 2 &lt; 200 POST http://localhost:8090/quotes/Q-100005/rate
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -671,18 +671,18 @@ response: 12ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == &apos;declined&apos;
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.386Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;declined&apos; ................................... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.761Z
 3 &gt; POST http://localhost:8090/quotes/Q-100005/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 3ms
 3 &lt; 409 POST http://localhost:8090/quotes/Q-100005/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -693,18 +693,18 @@ response: 2ms
   &quot;message&quot;: &quot;a declined quote is terminal - it cannot be re-rated&quot;
 }
 
-Then 409
-And response == { error: &apos;declined_terminal&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.391Z
+Then status 409 ........................................................... passed
+And match response == { error: &apos;declined_terminal&apos;, message: &apos;#string&apos; } .. passed
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.769Z
 4 &gt; POST http://localhost:8090/quotes/Q-100005/bind
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 0
 4 &gt; Connection: keep-alive
 4 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 3ms
 4 &lt; 409 POST http://localhost:8090/quotes/Q-100005/bind
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -715,19 +715,19 @@ response: 2ms
   &quot;message&quot;: &quot;a declined quote cannot be bound&quot;
 }
 
-Then 409
-And response == { error: &apos;declined_terminal&apos;, message: &apos;#string&apos; }
+Then status 409 ........................................................... passed
+And match response == { error: &apos;declined_terminal&apos;, message: &apos;#string&apos; } .. passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="an expired quote refuses binding until re-rated; re-rating restores it" time="0.099"><properties><property name="req" value="FLEET-010/4"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.418Z
+<testcase classname="checks.lifecycle" name="an expired quote refuses binding until re-rated; re-rating restores it" time="0.137"><properties><property name="req" value="FLEET-010/4"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.804Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -747,7 +747,7 @@ request: 2026-11-27T11:19:11.418Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 5ms
+response: 4ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -774,12 +774,12 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos;
-request: 2026-11-27T11:19:11.428Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos; ............................ passed
+request: 2026-12-09T12:13:23.814Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -788,7 +788,7 @@ request: 2026-11-27T11:19:11.428Z
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-response: 3ms
+response: 4ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -798,16 +798,16 @@ response: 3ms
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.434Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.819Z
 3 &gt; POST http://localhost:8090/quotes/Q-100006/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 11ms
+response: 19ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100006/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -834,12 +834,12 @@ response: 11ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.ratingDate == &apos;2026-01-01&apos;
-* setToday(&apos;2026-03-03&apos;) == &apos;2026-03-03&apos;
-request: 2026-11-27T11:19:11.451Z
+Then status 200 ........................................................... passed
+And match response.ratingDate == &apos;2026-01-01&apos; ............................. passed
+* match setToday(&apos;2026-03-03&apos;) == &apos;2026-03-03&apos; ............................ passed
+request: 2026-12-09T12:13:23.843Z
 4 &gt; POST http://localhost:8090/clock
-4 &gt; Content-Type: application/json
+4 &gt; Content-Type: application/json; charset=UTF-8
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 22
 4 &gt; Connection: keep-alive
@@ -848,7 +848,7 @@ request: 2026-11-27T11:19:11.451Z
   &quot;today&quot;: &quot;2026-03-03&quot;
 }
 
-response: 4ms
+response: 8ms
 4 &lt; 200 POST http://localhost:8090/clock
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -858,16 +858,16 @@ response: 4ms
   &quot;today&quot;: &quot;2026-03-03&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.459Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.853Z
 5 &gt; POST http://localhost:8090/quotes/Q-100006/bind
 5 &gt; Host: localhost:8090
 5 &gt; Content-Length: 0
 5 &gt; Connection: keep-alive
 5 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 3ms
+response: 6ms
 5 &lt; 409 POST http://localhost:8090/quotes/Q-100006/bind
 5 &lt; Content-Type: application/json; charset=UTF-8
 5 &lt; Karate-Mock: true
@@ -878,12 +878,12 @@ response: 3ms
   &quot;message&quot;: &quot;quote expired - re-rate before any further action&quot;
 }
 
-Then 409
-And response == { error: &apos;quote_expired&apos;, message: &apos;#string&apos; }
-* setToday(&apos;2026-03-03&apos;) == &apos;2026-03-03&apos;
-request: 2026-11-27T11:19:11.466Z
+Then status 409 ........................................................... passed
+And match response == { error: &apos;quote_expired&apos;, message: &apos;#string&apos; } ...... passed
+* match setToday(&apos;2026-03-03&apos;) == &apos;2026-03-03&apos; ............................ passed
+request: 2026-12-09T12:13:23.863Z
 6 &gt; POST http://localhost:8090/clock
-6 &gt; Content-Type: application/json
+6 &gt; Content-Type: application/json; charset=UTF-8
 6 &gt; Host: localhost:8090
 6 &gt; Content-Length: 22
 6 &gt; Connection: keep-alive
@@ -892,7 +892,7 @@ request: 2026-11-27T11:19:11.466Z
   &quot;today&quot;: &quot;2026-03-03&quot;
 }
 
-response: 2ms
+response: 3ms
 6 &lt; 200 POST http://localhost:8090/clock
 6 &lt; Content-Type: application/json; charset=UTF-8
 6 &lt; Karate-Mock: true
@@ -902,16 +902,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-03-03&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.469Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.869Z
 7 &gt; POST http://localhost:8090/quotes/Q-100006/rate
 7 &gt; Host: localhost:8090
 7 &gt; Content-Length: 0
 7 &gt; Connection: keep-alive
 7 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 11ms
+response: 17ms
 7 &lt; 200 POST http://localhost:8090/quotes/Q-100006/rate
 7 &lt; Content-Type: application/json; charset=UTF-8
 7 &lt; Karate-Mock: true
@@ -938,13 +938,13 @@ response: 11ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.ratingDate == &apos;2026-03-03&apos;
-And response.premium == check.output.premium
-* setToday(&apos;2026-03-04&apos;) == &apos;2026-03-04&apos;
-request: 2026-11-27T11:19:11.484Z
+Then status 200 ........................................................... passed
+And match response.ratingDate == &apos;2026-03-03&apos; ............................. passed
+And match response.premium == check.output.premium ........................ passed
+* match setToday(&apos;2026-03-04&apos;) == &apos;2026-03-04&apos; ............................ passed
+request: 2026-12-09T12:13:23.893Z
 8 &gt; POST http://localhost:8090/clock
-8 &gt; Content-Type: application/json
+8 &gt; Content-Type: application/json; charset=UTF-8
 8 &gt; Host: localhost:8090
 8 &gt; Content-Length: 22
 8 &gt; Connection: keep-alive
@@ -953,7 +953,7 @@ request: 2026-11-27T11:19:11.484Z
   &quot;today&quot;: &quot;2026-03-04&quot;
 }
 
-response: 2ms
+response: 3ms
 8 &lt; 200 POST http://localhost:8090/clock
 8 &lt; Content-Type: application/json; charset=UTF-8
 8 &lt; Karate-Mock: true
@@ -963,16 +963,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-03-04&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.488Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.898Z
 9 &gt; POST http://localhost:8090/quotes/Q-100006/bind
 9 &gt; Host: localhost:8090
 9 &gt; Content-Length: 0
 9 &gt; Connection: keep-alive
 9 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 8ms
+response: 17ms
 9 &lt; 200 POST http://localhost:8090/quotes/Q-100006/bind
 9 &lt; Content-Type: application/json; charset=UTF-8
 9 &lt; Karate-Mock: true
@@ -999,19 +999,19 @@ response: 8ms
   &quot;policyNumber&quot;: &quot;POL-100006&quot;
 }
 
-Then 200
-And response.status == &apos;bound&apos;
+Then status 200 ........................................................... passed
+And match response.status == &apos;bound&apos; ...................................... passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="a quote is still bindable on day 60 exactly (working assumption FLEET-OQ-004)" time="0.054"><properties><property name="req" value="FLEET-010/4"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.521Z
+<testcase classname="checks.lifecycle" name="a quote is still bindable on day 60 exactly (working assumption FLEET-OQ-004)" time="0.065"><properties><property name="req" value="FLEET-010/4"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.943Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1031,7 +1031,7 @@ request: 2026-11-27T11:19:11.521Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 4ms
+response: 5ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1058,12 +1058,12 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos;
-request: 2026-11-27T11:19:11.528Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos; ............................ passed
+request: 2026-12-09T12:13:23.953Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -1072,7 +1072,7 @@ request: 2026-11-27T11:19:11.528Z
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-response: 3ms
+response: 2ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1082,16 +1082,16 @@ response: 3ms
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.532Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.958Z
 3 &gt; POST http://localhost:8090/quotes/Q-100007/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 11ms
+response: 13ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100007/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -1118,11 +1118,11 @@ response: 11ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-* setToday(&apos;2026-03-02&apos;) == &apos;2026-03-02&apos;
-request: 2026-11-27T11:19:11.547Z
+Then status 200 ........................................................... passed
+* match setToday(&apos;2026-03-02&apos;) == &apos;2026-03-02&apos; ............................ passed
+request: 2026-12-09T12:13:23.976Z
 4 &gt; POST http://localhost:8090/clock
-4 &gt; Content-Type: application/json
+4 &gt; Content-Type: application/json; charset=UTF-8
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 22
 4 &gt; Connection: keep-alive
@@ -1141,16 +1141,16 @@ response: 3ms
   &quot;today&quot;: &quot;2026-03-02&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.551Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:23.982Z
 5 &gt; POST http://localhost:8090/quotes/Q-100007/bind
 5 &gt; Host: localhost:8090
 5 &gt; Content-Length: 0
 5 &gt; Connection: keep-alive
 5 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 3ms
 5 &lt; 200 POST http://localhost:8090/quotes/Q-100007/bind
 5 &lt; Content-Type: application/json; charset=UTF-8
 5 &lt; Karate-Mock: true
@@ -1177,20 +1177,20 @@ response: 2ms
   &quot;policyNumber&quot;: &quot;POL-100007&quot;
 }
 
-Then 200
-And response.status == &apos;bound&apos;
+Then status 200 ........................................................... passed
+And match response.status == &apos;bound&apos; ...................................... passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="a high-premium quote is referred - priced, but not bindable before approval" time="0.048"><properties><property name="req" value="FLEET-009/1"/><property name="req" value="FLEET-010/6"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* row = rowById(&apos;referred-over-threshold&apos;)
-* check = Rule.execute(&apos;rating&apos;, row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.580Z
+<testcase classname="checks.lifecycle" name="a high-premium quote is referred - priced, but not bindable before approval" time="0.067"><properties><property name="req" value="FLEET-009/1"/><property name="req" value="FLEET-010/6"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def row = rowById(&apos;referred-over-threshold&apos;) ............................ passed
+* def check = Rule.execute(&apos;rating&apos;, row) ................................. passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.012Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1210,7 +1210,7 @@ request: 2026-11-27T11:19:11.580Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 4ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1237,12 +1237,12 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos;
-request: 2026-11-27T11:19:11.586Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos; ............................ passed
+request: 2026-12-09T12:13:24.023Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -1251,7 +1251,7 @@ request: 2026-11-27T11:19:11.586Z
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-response: 2ms
+response: 3ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1261,16 +1261,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.589Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.028Z
 3 &gt; POST http://localhost:8090/quotes/Q-100008/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 9ms
+response: 12ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100008/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -1297,15 +1297,15 @@ response: 9ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == &apos;referred&apos;
-And response.status == check.outcome
-And response.premium == check.output.premium
-* check.verify(true, &apos;the mock referred the over-threshold fleet at the rulebook premium&apos;)
-* setToday(&apos;2026-01-02&apos;) == &apos;2026-01-02&apos;
-request: 2026-11-27T11:19:11.602Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;referred&apos; ................................... passed
+And match response.status == check.outcome ................................ passed
+And match response.premium == check.output.premium ........................ passed
+* check.verify(true, &apos;the mock referred the over-threshold fleet at the rulebook premium&apos;) . passed
+* match setToday(&apos;2026-01-02&apos;) == &apos;2026-01-02&apos; ............................ passed
+request: 2026-12-09T12:13:24.048Z
 4 &gt; POST http://localhost:8090/clock
-4 &gt; Content-Type: application/json
+4 &gt; Content-Type: application/json; charset=UTF-8
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 22
 4 &gt; Connection: keep-alive
@@ -1314,7 +1314,7 @@ request: 2026-11-27T11:19:11.602Z
   &quot;today&quot;: &quot;2026-01-02&quot;
 }
 
-response: 1ms
+response: 3ms
 4 &lt; 200 POST http://localhost:8090/clock
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -1324,16 +1324,16 @@ response: 1ms
   &quot;today&quot;: &quot;2026-01-02&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.606Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.053Z
 5 &gt; POST http://localhost:8090/quotes/Q-100008/bind
 5 &gt; Host: localhost:8090
 5 &gt; Content-Length: 0
 5 &gt; Connection: keep-alive
 5 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 1ms
+response: 3ms
 5 &lt; 409 POST http://localhost:8090/quotes/Q-100008/bind
 5 &lt; Content-Type: application/json; charset=UTF-8
 5 &lt; Karate-Mock: true
@@ -1344,20 +1344,20 @@ response: 1ms
   &quot;message&quot;: &quot;a referred quote may be bound only after underwriter approval&quot;
 }
 
-Then 409
-And response == { error: &apos;approval_required&apos;, message: &apos;#string&apos; }
+Then status 409 ........................................................... passed
+And match response == { error: &apos;approval_required&apos;, message: &apos;#string&apos; } .. passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="approval clears a referred quote for binding without changing the premium" time="0.057"><properties><property name="req" value="FLEET-010/5"/><property name="req" value="FLEET-010/7"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* row = rowById(&apos;referred-over-threshold&apos;)
-* check = Rule.execute(&apos;rating&apos;, row)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.632Z
+<testcase classname="checks.lifecycle" name="approval clears a referred quote for binding without changing the premium" time="0.089"><properties><property name="req" value="FLEET-010/5"/><property name="req" value="FLEET-010/7"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def row = rowById(&apos;referred-over-threshold&apos;) ............................ passed
+* def check = Rule.execute(&apos;rating&apos;, row) ................................. passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.085Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1377,7 +1377,7 @@ request: 2026-11-27T11:19:11.632Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 5ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1404,12 +1404,12 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos;
-request: 2026-11-27T11:19:11.638Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos; ............................ passed
+request: 2026-12-09T12:13:24.097Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -1418,7 +1418,7 @@ request: 2026-11-27T11:19:11.638Z
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-response: 2ms
+response: 6ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1428,16 +1428,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.641Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.104Z
 3 &gt; POST http://localhost:8090/quotes/Q-100009/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 9ms
+response: 11ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100009/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -1464,13 +1464,13 @@ response: 9ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == &apos;referred&apos;
-* referredPremium = response.premium
-* setToday(&apos;2026-01-02&apos;) == &apos;2026-01-02&apos;
-request: 2026-11-27T11:19:11.653Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;referred&apos; ................................... passed
+* def referredPremium = response.premium .................................. passed
+* match setToday(&apos;2026-01-02&apos;) == &apos;2026-01-02&apos; ............................ passed
+request: 2026-12-09T12:13:24.124Z
 4 &gt; POST http://localhost:8090/clock
-4 &gt; Content-Type: application/json
+4 &gt; Content-Type: application/json; charset=UTF-8
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 22
 4 &gt; Connection: keep-alive
@@ -1479,7 +1479,7 @@ request: 2026-11-27T11:19:11.653Z
   &quot;today&quot;: &quot;2026-01-02&quot;
 }
 
-response: 1ms
+response: 3ms
 4 &lt; 200 POST http://localhost:8090/clock
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -1489,9 +1489,9 @@ response: 1ms
   &quot;today&quot;: &quot;2026-01-02&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;approve&apos;
-When post
-request: 2026-11-27T11:19:11.656Z
+Given path &apos;quotes&apos;, id, &apos;approve&apos; ........................................ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.131Z
 5 &gt; POST http://localhost:8090/quotes/Q-100009/approve
 5 &gt; Host: localhost:8090
 5 &gt; Content-Length: 0
@@ -1525,14 +1525,14 @@ response: 2ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == &apos;approved&apos;
-And response.premium == referredPremium
-And response.premium == check.output.premium
-* setToday(&apos;2026-01-03&apos;) == &apos;2026-01-03&apos;
-request: 2026-11-27T11:19:11.662Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;approved&apos; ................................... passed
+And match response.premium == referredPremium ............................. passed
+And match response.premium == check.output.premium ........................ passed
+* match setToday(&apos;2026-01-03&apos;) == &apos;2026-01-03&apos; ............................ passed
+request: 2026-12-09T12:13:24.140Z
 6 &gt; POST http://localhost:8090/clock
-6 &gt; Content-Type: application/json
+6 &gt; Content-Type: application/json; charset=UTF-8
 6 &gt; Host: localhost:8090
 6 &gt; Content-Length: 22
 6 &gt; Connection: keep-alive
@@ -1541,7 +1541,7 @@ request: 2026-11-27T11:19:11.662Z
   &quot;today&quot;: &quot;2026-01-03&quot;
 }
 
-response: 2ms
+response: 3ms
 6 &lt; 200 POST http://localhost:8090/clock
 6 &lt; Content-Type: application/json; charset=UTF-8
 6 &lt; Karate-Mock: true
@@ -1551,16 +1551,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-01-03&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.665Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.145Z
 7 &gt; POST http://localhost:8090/quotes/Q-100009/bind
 7 &gt; Host: localhost:8090
 7 &gt; Content-Length: 0
 7 &gt; Connection: keep-alive
 7 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 3ms
 7 &lt; 200 POST http://localhost:8090/quotes/Q-100009/bind
 7 &lt; Content-Type: application/json; charset=UTF-8
 7 &lt; Karate-Mock: true
@@ -1587,20 +1587,20 @@ response: 2ms
   &quot;policyNumber&quot;: &quot;POL-100009&quot;
 }
 
-Then 200
-And response.status == &apos;bound&apos;
-And response.policyNumber == &apos;#string&apos;
+Then status 200 ........................................................... passed
+And match response.status == &apos;bound&apos; ...................................... passed
+And match response.policyNumber == &apos;#string&apos; .............................. passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="binding a rated unexpired quote issues the policy" time="0.054"><properties><property name="req" value="FLEET-010/7"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.685Z
+<testcase classname="checks.lifecycle" name="binding a rated unexpired quote issues the policy" time="0.085"><properties><property name="req" value="FLEET-010/7"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.177Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1620,7 +1620,7 @@ request: 2026-11-27T11:19:11.685Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 3ms
+response: 6ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1647,12 +1647,12 @@ response: 3ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos;
-request: 2026-11-27T11:19:11.693Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos; ............................ passed
+request: 2026-12-09T12:13:24.190Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -1661,7 +1661,7 @@ request: 2026-11-27T11:19:11.693Z
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-response: 2ms
+response: 4ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1671,16 +1671,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.695Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.199Z
 3 &gt; POST http://localhost:8090/quotes/Q-100010/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 12ms
+response: 11ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100010/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -1707,12 +1707,12 @@ response: 12ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == &apos;rated&apos;
-* setToday(&apos;2026-01-15&apos;) == &apos;2026-01-15&apos;
-request: 2026-11-27T11:19:11.710Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;rated&apos; ...................................... passed
+* match setToday(&apos;2026-01-15&apos;) == &apos;2026-01-15&apos; ............................ passed
+request: 2026-12-09T12:13:24.216Z
 4 &gt; POST http://localhost:8090/clock
-4 &gt; Content-Type: application/json
+4 &gt; Content-Type: application/json; charset=UTF-8
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 22
 4 &gt; Connection: keep-alive
@@ -1721,7 +1721,7 @@ request: 2026-11-27T11:19:11.710Z
   &quot;today&quot;: &quot;2026-01-15&quot;
 }
 
-response: 2ms
+response: 5ms
 4 &lt; 200 POST http://localhost:8090/clock
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -1731,16 +1731,16 @@ response: 2ms
   &quot;today&quot;: &quot;2026-01-15&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.714Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.225Z
 5 &gt; POST http://localhost:8090/quotes/Q-100010/bind
 5 &gt; Host: localhost:8090
 5 &gt; Content-Length: 0
 5 &gt; Connection: keep-alive
 5 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 5ms
 5 &lt; 200 POST http://localhost:8090/quotes/Q-100010/bind
 5 &lt; Content-Type: application/json; charset=UTF-8
 5 &lt; Karate-Mock: true
@@ -1767,17 +1767,17 @@ response: 2ms
   &quot;policyNumber&quot;: &quot;POL-100010&quot;
 }
 
-Then 200
-And response == { id: &apos;#(id)&apos;, status: &apos;bound&apos;, submission: &apos;#(check.input)&apos;, premium: &apos;#(check.output.premium)&apos;, reason: null, ratingDate: &apos;2026-01-01&apos;, policyNumber: &apos;#string&apos; }
-Given &apos;quotes&apos;, id
-When get
-request: 2026-11-27T11:19:11.721Z
+Then status 200 ........................................................... passed
+And match response == { id: &apos;#(id)&apos;, status: &apos;bound&apos;, submission: &apos;#(check.input)&apos;, premium: &apos;#(check.output.premium)&apos;, reason: null, ratingDate: &apos;2026-01-01&apos;, policyNumber: &apos;#string&apos; } . passed
+Given path &apos;quotes&apos;, id ................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:13:24.235Z
 6 &gt; GET http://localhost:8090/quotes/Q-100010
 6 &gt; Host: localhost:8090
 6 &gt; Connection: keep-alive
 6 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 1ms
+response: 3ms
 6 &lt; 200 GET http://localhost:8090/quotes/Q-100010
 6 &lt; Content-Type: application/json; charset=UTF-8
 6 &lt; Karate-Mock: true
@@ -1804,20 +1804,20 @@ response: 1ms
   &quot;policyNumber&quot;: &quot;POL-100010&quot;
 }
 
-Then 200
-And response.status == &apos;bound&apos;
-And response.policyNumber == &apos;#string&apos;
+Then status 200 ........................................................... passed
+And match response.status == &apos;bound&apos; ...................................... passed
+And match response.policyNumber == &apos;#string&apos; .............................. passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="a bound quote can be neither bound again nor re-rated" time="0.057"><properties><property name="req" value="FLEET-010/8"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.742Z
+<testcase classname="checks.lifecycle" name="a bound quote can be neither bound again nor re-rated" time="0.081"><properties><property name="req" value="FLEET-010/8"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.263Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -1837,7 +1837,7 @@ request: 2026-11-27T11:19:11.742Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 4ms
+response: 5ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -1864,12 +1864,12 @@ response: 4ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-* setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos;
-request: 2026-11-27T11:19:11.750Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+* match setToday(&apos;2026-01-01&apos;) == &apos;2026-01-01&apos; ............................ passed
+request: 2026-12-09T12:13:24.275Z
 2 &gt; POST http://localhost:8090/clock
-2 &gt; Content-Type: application/json
+2 &gt; Content-Type: application/json; charset=UTF-8
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 22
 2 &gt; Connection: keep-alive
@@ -1878,7 +1878,7 @@ request: 2026-11-27T11:19:11.750Z
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-response: 3ms
+response: 4ms
 2 &lt; 200 POST http://localhost:8090/clock
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -1888,9 +1888,9 @@ response: 3ms
   &quot;today&quot;: &quot;2026-01-01&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.754Z
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.281Z
 3 &gt; POST http://localhost:8090/quotes/Q-100011/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
@@ -1924,11 +1924,11 @@ response: 10ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-* setToday(&apos;2026-01-02&apos;) == &apos;2026-01-02&apos;
-request: 2026-11-27T11:19:11.768Z
+Then status 200 ........................................................... passed
+* match setToday(&apos;2026-01-02&apos;) == &apos;2026-01-02&apos; ............................ passed
+request: 2026-12-09T12:13:24.297Z
 4 &gt; POST http://localhost:8090/clock
-4 &gt; Content-Type: application/json
+4 &gt; Content-Type: application/json; charset=UTF-8
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 22
 4 &gt; Connection: keep-alive
@@ -1937,7 +1937,7 @@ request: 2026-11-27T11:19:11.768Z
   &quot;today&quot;: &quot;2026-01-02&quot;
 }
 
-response: 1ms
+response: 4ms
 4 &lt; 200 POST http://localhost:8090/clock
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -1947,16 +1947,16 @@ response: 1ms
   &quot;today&quot;: &quot;2026-01-02&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.770Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.302Z
 5 &gt; POST http://localhost:8090/quotes/Q-100011/bind
 5 &gt; Host: localhost:8090
 5 &gt; Content-Length: 0
 5 &gt; Connection: keep-alive
 5 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 3ms
 5 &lt; 200 POST http://localhost:8090/quotes/Q-100011/bind
 5 &lt; Content-Type: application/json; charset=UTF-8
 5 &lt; Karate-Mock: true
@@ -1983,12 +1983,12 @@ response: 2ms
   &quot;policyNumber&quot;: &quot;POL-100011&quot;
 }
 
-Then 200
-And response.status == &apos;bound&apos;
-* setToday(&apos;2026-01-03&apos;) == &apos;2026-01-03&apos;
-request: 2026-11-27T11:19:11.775Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;bound&apos; ...................................... passed
+* match setToday(&apos;2026-01-03&apos;) == &apos;2026-01-03&apos; ............................ passed
+request: 2026-12-09T12:13:24.310Z
 6 &gt; POST http://localhost:8090/clock
-6 &gt; Content-Type: application/json
+6 &gt; Content-Type: application/json; charset=UTF-8
 6 &gt; Host: localhost:8090
 6 &gt; Content-Length: 22
 6 &gt; Connection: keep-alive
@@ -1997,7 +1997,7 @@ request: 2026-11-27T11:19:11.775Z
   &quot;today&quot;: &quot;2026-01-03&quot;
 }
 
-response: 2ms
+response: 3ms
 6 &lt; 200 POST http://localhost:8090/clock
 6 &lt; Content-Type: application/json; charset=UTF-8
 6 &lt; Karate-Mock: true
@@ -2007,9 +2007,9 @@ response: 2ms
   &quot;today&quot;: &quot;2026-01-03&quot;
 }
 
-Given &apos;quotes&apos;, id, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.777Z
+Given path &apos;quotes&apos;, id, &apos;bind&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.315Z
 7 &gt; POST http://localhost:8090/quotes/Q-100011/bind
 7 &gt; Host: localhost:8090
 7 &gt; Content-Length: 0
@@ -2027,11 +2027,11 @@ response: 2ms
   &quot;message&quot;: &quot;a quote that is already bound cannot be bound again&quot;
 }
 
-Then 409
-And response == { error: &apos;already_bound&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.781Z
+Then status 409 ........................................................... passed
+And match response == { error: &apos;already_bound&apos;, message: &apos;#string&apos; } ...... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.322Z
 8 &gt; POST http://localhost:8090/quotes/Q-100011/rate
 8 &gt; Host: localhost:8090
 8 &gt; Content-Length: 0
@@ -2049,19 +2049,19 @@ response: 2ms
   &quot;message&quot;: &quot;a bound quote is no longer re-rated&quot;
 }
 
-Then 409
-And response == { error: &apos;already_bound&apos;, message: &apos;#string&apos; }
+Then status 409 ........................................................... passed
+And match response == { error: &apos;already_bound&apos;, message: &apos;#string&apos; } ...... passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="approving a non-referred quote is refused (working assumption FLEET-OQ-005)" time="0.049"><properties><property name="tags" value="@noreq"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-* check = Rule.execute(&apos;rating&apos;, validSubmission)
-Given &apos;quotes&apos;
-And check.input
-When post
-request: 2026-11-27T11:19:11.802Z
+<testcase classname="checks.lifecycle" name="approving a non-referred quote is refused (working assumption FLEET-OQ-005)" time="0.074"><properties><property name="tags" value="@noreq"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+* def check = Rule.execute(&apos;rating&apos;, validSubmission) ..................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request check.input ................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.366Z
 1 &gt; POST http://localhost:8090/quotes
 1 &gt; Content-Type: application/json; charset=UTF-8
 1 &gt; Host: localhost:8090
@@ -2081,7 +2081,7 @@ request: 2026-11-27T11:19:11.802Z
   &quot;outOfStateOperations&quot;: false
 }
 
-response: 5ms
+response: 4ms
 1 &lt; 201 POST http://localhost:8090/quotes
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -2108,18 +2108,18 @@ response: 5ms
   &quot;policyNumber&quot;: null
 }
 
-Then 201
-* id = response.id
-Given &apos;quotes&apos;, id, &apos;approve&apos;
-When post
-request: 2026-11-27T11:19:11.811Z
+Then status 201 ........................................................... passed
+* def id = response.id .................................................... passed
+Given path &apos;quotes&apos;, id, &apos;approve&apos; ........................................ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.378Z
 2 &gt; POST http://localhost:8090/quotes/Q-100012/approve
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
 2 &gt; Connection: keep-alive
 2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 3ms
+response: 4ms
 2 &lt; 409 POST http://localhost:8090/quotes/Q-100012/approve
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
@@ -2130,18 +2130,18 @@ response: 3ms
   &quot;message&quot;: &quot;only a referred quote can be approved&quot;
 }
 
-Then 409
-And response == { error: &apos;not_referred&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;, id, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.818Z
+Then status 409 ........................................................... passed
+And match response == { error: &apos;not_referred&apos;, message: &apos;#string&apos; } ....... passed
+Given path &apos;quotes&apos;, id, &apos;rate&apos; ........................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.386Z
 3 &gt; POST http://localhost:8090/quotes/Q-100012/rate
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
 3 &gt; Connection: keep-alive
 3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 12ms
+response: 13ms
 3 &lt; 200 POST http://localhost:8090/quotes/Q-100012/rate
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
@@ -2168,18 +2168,18 @@ response: 12ms
   &quot;policyNumber&quot;: null
 }
 
-Then 200
-And response.status == &apos;rated&apos;
-Given &apos;quotes&apos;, id, &apos;approve&apos;
-When post
-request: 2026-11-27T11:19:11.833Z
+Then status 200 ........................................................... passed
+And match response.status == &apos;rated&apos; ...................................... passed
+Given path &apos;quotes&apos;, id, &apos;approve&apos; ........................................ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.405Z
 4 &gt; POST http://localhost:8090/quotes/Q-100012/approve
 4 &gt; Host: localhost:8090
 4 &gt; Content-Length: 0
 4 &gt; Connection: keep-alive
 4 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
+response: 3ms
 4 &lt; 409 POST http://localhost:8090/quotes/Q-100012/approve
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
@@ -2190,23 +2190,23 @@ response: 2ms
   &quot;message&quot;: &quot;only a referred quote can be approved&quot;
 }
 
-Then 409
-And response == { error: &apos;not_referred&apos;, message: &apos;#string&apos; }
+Then status 409 ........................................................... passed
+And match response == { error: &apos;not_referred&apos;, message: &apos;#string&apos; } ....... passed
 </system-out></testcase>
-<testcase classname="checks.lifecycle" name="an unknown quote id is a 404 on every lifecycle verb" time="0.032"><properties><property name="tags" value="@noreq"/></properties><system-out>* baseUrl
-* setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today }
-* saved = Rule.load(&apos;rating&apos;).scenarios
-* rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] }
-* validSubmission = rowById(&apos;baseline-suburban-mixed&apos;)
-Given &apos;quotes&apos;, &apos;Q-000000&apos;
-When get
-request: 2026-11-27T11:19:11.848Z
+<testcase classname="checks.lifecycle" name="an unknown quote id is a 404 on every lifecycle verb" time="0.035"><properties><property name="tags" value="@noreq"/></properties><system-out>* url baseUrl ............................................................. passed
+* def setToday = function(d){ return karate.http(baseUrl).path(&apos;clock&apos;).post({ today: d }).body.today } . passed
+* def saved = Rule.load(&apos;rating&apos;).scenarios ............................... passed
+* def rowById = function(id){ return karate.filter(saved, function(s){ return s._id == id })[0] } . passed
+* def validSubmission = rowById(&apos;baseline-suburban-mixed&apos;) ................ passed
+Given path &apos;quotes&apos;, &apos;Q-000000&apos; ........................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:13:24.425Z
 1 &gt; GET http://localhost:8090/quotes/Q-000000
 1 &gt; Host: localhost:8090
 1 &gt; Connection: keep-alive
 1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
+response: 4ms
 1 &lt; 404 GET http://localhost:8090/quotes/Q-000000
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
@@ -2217,11 +2217,11 @@ response: 5ms
   &quot;message&quot;: &quot;unknown quote&quot;
 }
 
-Then 404
-And response == { error: &apos;not_found&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;, &apos;Q-000000&apos;, &apos;rate&apos;
-When post
-request: 2026-11-27T11:19:11.857Z
+Then status 404 ........................................................... passed
+And match response == { error: &apos;not_found&apos;, message: &apos;#string&apos; } .......... passed
+Given path &apos;quotes&apos;, &apos;Q-000000&apos;, &apos;rate&apos; ................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.436Z
 2 &gt; POST http://localhost:8090/quotes/Q-000000/rate
 2 &gt; Host: localhost:8090
 2 &gt; Content-Length: 0
@@ -2239,11 +2239,11 @@ response: 5ms
   &quot;message&quot;: &quot;unknown quote&quot;
 }
 
-Then 404
-And response == { error: &apos;not_found&apos;, message: &apos;#string&apos; }
-Given &apos;quotes&apos;, &apos;Q-000000&apos;, &apos;bind&apos;
-When post
-request: 2026-11-27T11:19:11.865Z
+Then status 404 ........................................................... passed
+And match response == { error: &apos;not_found&apos;, message: &apos;#string&apos; } .......... passed
+Given path &apos;quotes&apos;, &apos;Q-000000&apos;, &apos;bind&apos; ................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:13:24.445Z
 3 &gt; POST http://localhost:8090/quotes/Q-000000/bind
 3 &gt; Host: localhost:8090
 3 &gt; Content-Length: 0
@@ -2261,7 +2261,7 @@ response: 3ms
   &quot;message&quot;: &quot;unknown quote&quot;
 }
 
-Then 404
-And response == { error: &apos;not_found&apos;, message: &apos;#string&apos; }
+Then status 404 ........................................................... passed
+And match response == { error: &apos;not_found&apos;, message: &apos;#string&apos; } .......... passed
 </system-out></testcase>
 </testsuite>
