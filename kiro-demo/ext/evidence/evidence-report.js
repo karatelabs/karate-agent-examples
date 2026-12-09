@@ -23,8 +23,8 @@
             if (!payload) {
                 return '';   // nothing decodable — let nothing show rather than a broken card
             }
-            return payload.kind === 'step'
-                ? this._stepRow(payload, api)
+            return payload.kind === 'step' ? this._stepRow(payload, api)
+                : payload.kind === 'act' ? this._actRow(payload, api)
                 : this._assertionRow(payload, api);
         },
 
@@ -106,6 +106,44 @@
             h += '<span class="text-slate-800 dark:text-slate-100">' + esc(String(s.name || 'step')) + '</span>';
             if (s.note) {
                 h += '<span class="ml-2 text-xs text-slate-500 dark:text-slate-400">' + esc(String(s.note)) + '</span>';
+            }
+            h += '</div>';
+            return h;
+        },
+
+        // a bot act (device SPEC §7.1): the provider and how the input reached the target as badges, what it changed,
+        // or the refusal with its code, what covered or barred the target, and whether any input was sent
+        _actRow: function (a, api) {
+            var esc = api._esc.bind(api);
+            var r = a.refused;
+            var tone = r ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/20'
+                : 'border-sky-500 bg-sky-50 dark:bg-sky-900/20';
+            var badge = function (text) {
+                return '<span class="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 '
+                    + 'text-slate-600 dark:text-slate-300">' + esc(String(text)) + '</span>';
+            };
+            var h = '<div class="border-l-4 ' + tone + ' rounded-r pl-3 pr-2 py-1.5 my-1 text-sm" data-act="'
+                + esc(String(a.provider || '')) + '">';
+            h += '<div class="flex items-center gap-2 flex-wrap">';
+            h += '<span class="font-medium text-slate-800 dark:text-slate-100">' + esc(String(a.verb || 'act')) + '</span>';
+            if (a.locator) {
+                h += '<code class="text-xs text-slate-700 dark:text-slate-200">' + esc(String(a.locator)) + '</code>';
+            }
+            h += '<span class="ml-auto flex gap-1">' + badge(a.provider || 'bot') + (a.via ? badge('via ' + a.via) : '') + '</span>';
+            h += '</div>';
+            if (r) {
+                h += '<div class="mt-1 text-xs text-amber-800 dark:text-amber-300"><span class="font-bold">refused '
+                    + esc(String(r.code || '')) + '</span> ' + esc(String(r.message || '')) + '</div>';
+                if (r.by && (r.by.app || r.by.title)) {
+                    h += this._line('covered by', esc([r.by.app, r.by.title].filter(Boolean).join(' ')), 'mt-0.5');
+                }
+                if (a.sent === false) {
+                    h += '<div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">nothing sent</div>';
+                }
+            } else if (a.effect && a.effect.length) {
+                h += this._line('effect', esc(a.effect.join('; ')), 'mt-1');
+            } else if (a.noChange) {
+                h += this._line('effect', 'none seen', 'mt-1');
             }
             h += '</div>';
             return h;

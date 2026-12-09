@@ -105,7 +105,7 @@
           <th style="width:64px" title="how many times this action was exercised at runtime">Times run</th>
           <th style="width:64px">Tests</th>
           <th style="width:80px" title="the strongest evidence behind an action’s coverage: observed in the run, then an attested machine claim, then a declared tag">Evidence</th>
-          <th style="width:110px" title="the error-path (sad-path) grade — statuses the wire actually produced, and any response codes the spec declares that no run ever produced">Outcomes</th>
+          <th style="width:110px" :title="outcomesTip">Outcomes</th>
           <th style="width:96px" title="how thoroughly the inputs were varied — input-value and combination coverage, with any gaps">Inputs</th>
         </tr>
       </thead>
@@ -119,7 +119,7 @@
                       :title="it.oracleOnly && it.status === 'COVERED' ? 'COVERED, but only by the rules — nothing outside the rulebook checked it' : it.status"
                       x-text="statusIcon(it.status)"></span></td>
             <td class="k-name">
-              <template x-if="protoBadge(it)"><span class="k-proto" x-text="protoBadge(it)" :title="protoBadge(it) === 'GRPC' ? 'gRPC service' : 'Kafka topic'"></span></template>
+              <template x-if="protoBadge(it)"><span class="k-proto" x-text="protoBadge(it)" :title="protoTip(it)"></span></template>
               <template x-if="it.method && !protoBadge(it)"><span class="k-method" x-text="it.method"></span></template>
               <template x-if="it.rulebook"><span class="k-rulebook" x-text="it.rulebook" :title="'rulebook: ' + it.rulebook"></span></template>
               <template x-if="it.kind === 'req'"><span><a class="k-reqid" x-show="reqHref(it.id)" :href="reqHref(it.id)" target="_blank" rel="noopener" :title="'open ' + bareReqId(it.id) + ' in tracker'" x-text="bareReqId(it.id)"></a><span class="k-reqid" x-show="!reqHref(it.id)" x-text="bareReqId(it.id)"></span></span></template>
