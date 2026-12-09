@@ -32,8 +32,8 @@ permissions:
   contents: write        # the gh-pages publish pushes to the repo
 
 env:
-  ENGINE_VERSION: 21.5.0
-  JAR: karate-async-21.5.0.jar
+  ENGINE_VERSION: 21.5.1
+  JAR: karate-async-21.5.1.jar
 
 jobs:
   protocols:

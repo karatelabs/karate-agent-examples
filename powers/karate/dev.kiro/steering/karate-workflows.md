@@ -32,6 +32,7 @@ Skill.search('coverage gaps')       // when you do not know the name
 | Govern an API spec — lint it against a style guide, grade it, enforce your own rules, and prove the mock can stand in for the provider (contract testing — the paired run) | `Skill.help('api-governance')` |
 | Scaffold a whole tested project from an OpenAPI spec | `Skill.help('scaffold-from-openapi')` |
 | Scaffold a runnable Kafka project from an AsyncAPI doc | `Skill.help('scaffold-from-asyncapi')` |
+| Scaffold a runnable SOAP project from a WSDL | `Skill.help('scaffold-from-wsdl')` |
 
 ## Reference
 
@@ -53,7 +54,7 @@ Some workflows carry topic files — pass the topic as the second argument.
 
 - `api` → `auth`, `hooks-config`, `data-driven`, `error-paths`, `reuse-call`
 - `assertions` → `match`, `fuzzy`, `schema-tools`
-- `migration` → `ui`
+- `migration` → `ui`, `parity`
 - `coverage` → `suite-structure`, `dimensions`
 - `rule-authoring` → `requirements-linking`, `properties`, `negative-scenarios`, `check-findings`
 - `rating-setup` → `setup`, `revision`, `algorithm`

@@ -33,15 +33,15 @@ mkdir -p .karate && cp /path/to/karate.lic .karate/karate.lic
 
 ```bash
 docker run -d --name karate-agent -p 4444:4444 -v "$PWD":/work \
-  public.ecr.aws/karatelabs/karate-agent:21.5.0
+  public.ecr.aws/karatelabs/karate-agent:21.5.1
 ```
 
-**Or the plain JAR** (Java 21+) — download `karate-agent-21.5.0.jar` from
-<https://github.com/karatelabs/karate-addons/releases> (release tag `agent-21.5.0`), then
+**Or the plain JAR** (Java 21+) — download `karate-agent-21.5.1.jar` from
+<https://github.com/karatelabs/karate-addons/releases> (release tag `agent-21.5.1`), then
 from this folder:
 
 ```bash
-java -jar karate-agent-21.5.0.jar serve
+java -jar karate-agent-21.5.1.jar serve
 ```
 
 Either way you get the console at **http://localhost:4444** and the MCP endpoint at

@@ -49,6 +49,7 @@ When the workspace carries a spec whose tasks are ticked off as done — a task 
 | `run` | Runs & working memory |
 | `coverage` | Coverage & reports |
 | `openapi` | API specs |
+| `wsdl` | SOAP services — WSDL coverage and parity |
 | `contract` | Contract testing — mock vs provider |
 | `governance` | API governance — the graded spec |
 | `mock` | Mocks |

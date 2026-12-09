@@ -1,0 +1,7 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cs="http://customerservice.example.com/">
+  <soap:Body>
+    <cs:getCustomersByName>
+      <name>Smith</name>
+    </cs:getCustomersByName>
+  </soap:Body>
+</soap:Envelope>
