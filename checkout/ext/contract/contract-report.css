@@ -196,3 +196,13 @@
  
 .k-coverage-ext table + .k-sub { margin-top: 10px; }
 .k-coverage-ext .k-gloss-foot { font-size: 12px; color: var(--k-muted); padding: 4px 12px 0; }
+ 
+.k-coverage-ext table.k-diffs { table-layout: fixed; width: 100%; }
+.k-coverage-ext table.k-diffs td { overflow-wrap: anywhere; vertical-align: top; }
+.k-coverage-ext table.k-diffs code { white-space: pre-wrap; overflow-wrap: anywhere; }
+ 
+.k-coverage-ext a.k-div-name { color: var(--k-fg-strong); text-decoration: underline; text-decoration-color: var(--k-faint); }
+.k-coverage-ext code.k-raw { font-size: 11px; color: var(--k-muted); }
+.k-coverage-ext .k-leglinks { font-size: 11.5px; display: inline-flex; gap: 10px; flex-wrap: wrap; }
+.k-coverage-ext div.k-leglinks { display: flex; margin-top: 2px; }
+.k-coverage-ext .k-leglinks a { color: var(--k-link); }

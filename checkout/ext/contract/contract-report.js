@@ -9,8 +9,17 @@ document.addEventListener('alpine:init', function () {
       method: false,
       glossaryOpen: false,
        
+      get isParity() { return !!this.scope.reference; },
+      get roles() { return this.isParity ? ['reference', 'candidate'] : ['provider', 'mock']; },
+      get roleLabels() { return this.isParity ? ['Reference', 'Candidate'] : ['Provider', 'Mock']; },
        
-      classes: ['agreed', 'staleMock', 'mockBug', 'notassertedDivergence', 'agreedFailure', 'notmeasured'],
+       
+       
+      get classes() {
+        return this.isParity
+          ? ['agreed', 'referenceFails', 'candidateFails', 'notassertedDivergence', 'agreedFailure', 'notmeasured']
+          : ['agreed', 'staleMock', 'mockBug', 'notassertedDivergence', 'agreedFailure', 'notmeasured'];
+      },
 
        
        
@@ -20,8 +29,25 @@ document.addEventListener('alpine:init', function () {
         return { matched: 'k-sc-ready', diverged: 'k-sc-block', notmeasured: 'k-sc-conditional',
           withdrawn: 'k-sc-conditional' }[this.headline.state] || 'k-sc-conditional';
       },
+      get heading() { return this.isParity ? 'Contract \u2014 reference vs candidate' : 'Contract \u2014 mock vs provider'; },
+      get behaviourQuestion() {
+        return this.isParity ? 'Did the reference and the candidate give the same answers?'
+          : 'Did the mock and the provider give the same answers?';
+      },
+      get identityCaveatText() {
+        return this.isParity ? 'Neither service\'s identity is independently verified.'
+          : 'Provider identity is not independently verified.';
+      },
+      get wsdlText() {
+        var w = this.scope.wsdl || {};
+        return (w.root || '') + (w.alias ? ' (' + w.alias + ')' : '');
+      },
       get subtitle() {
         var s = this.scope || {};
+        if (this.isParity) {
+          return (s.suite || 'One suite') + ' ran against the reference ' + s.reference + ' and against the candidate '
+            + s.candidate + (s.providerEnv ? ' (' + s.providerEnv + ')' : '') + '.';
+        }
         if (this.pair.absent) return 'One suite, run against the mock this project ships and against the real provider.';
         if (!s.suite) return 'One suite ran twice: against the mock this project ships, and against the real provider.';
         return s.suite + ' ran against the mock this project ships, and against ' + (s.provider || 'the provider')
@@ -54,8 +80,9 @@ document.addEventListener('alpine:init', function () {
       get rehearsalNote() {
         var r = this.pair.rehearsal;
         return typeof r === 'string' ? r : (r && r.note)
-          || 'the provider is itself a karate mock. Two instances of one mock agree by construction, so '
-          + 'this run exercises the mechanism and is not evidence about a real provider';
+          || (this.isParity ? 'a karate mock answered a leg, so this run is not evidence about the two live services'
+          : 'the provider is itself a karate mock. Two instances of one mock agree by construction, so '
+          + 'this run exercises the mechanism and is not evidence about a real provider');
       },
 
        
@@ -78,8 +105,11 @@ document.addEventListener('alpine:init', function () {
        
        
       rungLabel: function (n) {
-        return ['', 'Declared in the contract', 'Passes against the mock', 'Passes against the provider',
-          'Mock can stand in for the provider'][n] || 'not measured';
+        return (this.isParity
+          ? ['', 'Declared in the contract', 'Passes against the candidate', 'Passes against the reference',
+            'Candidate can stand in for the reference']
+          : ['', 'Declared in the contract', 'Passes against the mock', 'Passes against the provider',
+            'Mock can stand in for the provider'])[n] || 'not measured';
       },
       rungHelp: function (n) {
         return this.rungName(n) ? this.rungName(n) + ' (rung ' + n + ' of 4)' : 'no rung';
@@ -114,13 +144,15 @@ document.addEventListener('alpine:init', function () {
        
       outcomeClass: function (c) {
         return { agreed: 'k-ok', agreedFailure: 'k-warn', notmeasured: 'k-tagpill',
-          staleMock: 'k-no', mockBug: 'k-no', notassertedDivergence: 'k-warn' }[c] || 'k-tagpill';
+          staleMock: 'k-no', mockBug: 'k-no', referenceFails: 'k-no', candidateFails: 'k-no',
+          notassertedDivergence: 'k-warn' }[c] || 'k-tagpill';
       },
        
        
       outcomeTile: function (c) {
         return { agreed: 'k-ok', agreedFailure: 'k-warn',
-          staleMock: 'k-no', mockBug: 'k-no', notassertedDivergence: 'k-warn' }[c] || '';
+          staleMock: 'k-no', mockBug: 'k-no', referenceFails: 'k-no', candidateFails: 'k-no',
+          notassertedDivergence: 'k-warn' }[c] || '';
       },
        
        
@@ -128,13 +160,16 @@ document.addEventListener('alpine:init', function () {
        
       label: function (c) {
         return { agreed: 'matched', staleMock: 'mock is out of date', mockBug: 'mock is wrong',
+          referenceFails: 'reference failed', candidateFails: 'candidate failed',
           notassertedDivergence: 'difference the suite does not check',
           agreedFailure: 'both legs failed', notmeasured: 'not compared' }[c] || c;
       },
        
        
+       
       filterable: function (c) {
-        return c === 'staleMock' || c === 'mockBug' || c === 'notassertedDivergence';
+        return c === 'staleMock' || c === 'mockBug' || c === 'referenceFails' || c === 'candidateFails'
+          || c === 'notassertedDivergence' || (this.isParity && c === 'agreedFailure');
       },
        
        
@@ -143,9 +178,12 @@ document.addEventListener('alpine:init', function () {
           agreed: 'identical on both legs, at the verdict layer AND the response layer',
           staleMock: 'the mock passed and the provider failed. The mock is behind the provider',
           mockBug: 'the provider passed and the mock failed',
+          referenceFails: 'the candidate passed and the reference failed',
+          candidateFails: 'the reference passed and the candidate failed',
           notassertedDivergence: 'both legs passed and the responses differ. The suite does not assert '
             + 'the field that differs',
-          agreedFailure: 'both legs failed. That is agreement about behaviour, not a finding about the mock',
+          agreedFailure: this.isParity ? 'both legs failed. It is a finding where their responses differ'
+            : 'both legs failed. That is agreement about behaviour, not a finding about the mock',
           notmeasured: 'no verdict about behaviour was produced. Causes: an environment failure, a '
             + 'skipped leg, a failed precondition probe, a read over ambient state, or a divergence that '
             + 'did not reproduce'
@@ -207,8 +245,10 @@ document.addEventListener('alpine:init', function () {
             { t: 'matched', cls: 'k-ok', d: 'Identical on both legs, at the verdict layer and at the response layer. (agreed)' },
             { t: 'mock is out of date', cls: 'k-no', d: 'The mock passed and the provider failed. The mock is behind the provider. (staleMock)' },
             { t: 'mock is wrong', cls: 'k-no', d: 'The provider passed and the mock failed. (mockBug)' },
+            { t: 'reference failed', cls: 'k-no', d: 'In a reference/candidate pair: the candidate passed and the reference failed. (referenceFails)' },
+            { t: 'candidate failed', cls: 'k-no', d: 'In a reference/candidate pair: the reference passed and the candidate failed. (candidateFails)' },
             { t: 'difference the suite does not check', cls: 'k-warn', d: 'Both legs passed and the responses still differ. A finding about your suite: it does not assert the field that differs. (notassertedDivergence)' },
-            { t: 'both legs failed', cls: 'k-warn', d: 'Both legs failed. Agreement about behaviour, not a finding about the mock. (agreedFailure)' },
+            { t: 'both legs failed', cls: 'k-warn', d: 'Both legs failed. Agreement about behaviour, not a finding about the mock; in a reference/candidate pair it is a finding where the two responses differ. (agreedFailure)' },
             { t: 'not compared', cls: 'k-tagpill', d: 'No verdict was produced: an environment failure, a skipped leg, an unequal starting state, a read over ambient data, or a difference that did not reproduce. It is not zero and it is not agreement. (notMeasured)' }
           ]
         },
@@ -255,14 +295,148 @@ document.addEventListener('alpine:init', function () {
       cellText: function (value) {
         if (value === null || value === undefined) return '';
          
+        if (Array.isArray(value) && value.length && value.every(function (v) { return typeof v === 'string'; })) {
+          return value.map(function (v) {
+            var m = /^\{(http:\/\/schemas\.xmlsoap\.org\/soap\/envelope\/|http:\/\/www\.w3\.org\/2003\/05\/soap-envelope)\}(.+)$/.exec(v);
+            return m ? m[2] : v;
+          }).join(' \u203a ');
+        }
+         
          
         return typeof value === 'object' ? JSON.stringify(value) : String(value);
+      },
+       
+      cellTitle: function (value) {
+        return Array.isArray(value) ? value.join(' \u203a ') : '';
       },
 
        
        
+      get servedHere() { return location.pathname.indexOf('/api/artifacts/') === 0; },
+      legBase: function (role) {
+        var r = (this.pair.legReports || {})[role];
+        return r ? { base: this.servedHere && r.served ? r.served : r.href, features: r.features || {} } : null;
+      },
+       
+      scenarioHref: function (role, row) {
+        var leg = this.legBase(role);
+        var page = leg && row && leg.features[row.feature];
+        if (!page || !leg.base) return null;
+        return leg.base + page + (row.refId ? '#' + row.refId : '');
+      },
+      summaryHref: function (role) {
+        var leg = this.legBase(role);
+        return leg && leg.base ? leg.base + 'karate-summary.html' : null;
+      },
+      slotOf: function (at) {
+        var m = /^(\/probe)?\/exchanges\/(\d+)(.*)$/.exec(at || '');
+        return m ? { at: (m[1] || '') + '/exchanges/' + m[2], n: Number(m[2]), probe: !!m[1], rest: m[3] } : null;
+      },
+      callOf: function (row, at) {
+        var s = this.slotOf(at);
+        var calls = ((row || {}).slots || {}).calls || [];
+        for (var i = 0; s && i < calls.length; i++) {
+          if (calls[i].at === s.at) return calls[i];
+        }
+        return null;
+      },
+       
+      opName: function (op) {
+        var s = String(op || '');
+        return s.indexOf(' ') < 0 && s.lastIndexOf('/') >= 0 ? s.slice(s.lastIndexOf('/') + 1) : s;
+      },
+      pathText: function (rest) {
+        var segs = String(rest || '').split('/').filter(function (x) { return x; });
+        var words = { mediaType: 'media type', headers: 'header' };
+        if (segs[0] === 'response' && segs.length > 1) segs.splice(0, 2, 'response ' + (words[segs[1]] || segs[1]));
+        return segs.join(' › ');
+      },
+       
+      address: function (row, at) {
+        var s = this.slotOf(at);
+        if (!s) return at;
+        var c = this.callOf(row, at) || {};
+        var op = c.operation || (c.reference || {}).operation || (c.candidate || {}).operation;
+        var parts = [(s.probe ? 'Background call ' : 'call ') + (s.n + 1)];
+        if (op) parts.push(this.opName(op));
+        if (this.pathText(s.rest)) parts.push(this.pathText(s.rest));
+        return parts.join(' · ');
+      },
+      callLine: function (row, at, role) {
+        var c = this.callOf(row, at);
+        return (c && c[role] && c[role].line) || null;
+      },
+       
+      legLinks: function (row, at) {
+        var self = this;
+        return this.roles.map(function (role) {
+          var line = self.callLine(row, at, role);
+          return { role: role, href: self.scenarioHref(role, row), line: line,
+            text: role + (line ? ', line ' + line : ''),
+            title: 'The scenario in the ' + role + ' leg\'s Karate report' + (line ? '. The call is the step at line '
+              + line + '; its HTTP exchange is under that step' : '') };
+        }).filter(function (l) { return l.href; });
+      },
+       
+      barLabel: function (bar) {
+        if (!this.isParity) return bar;
+        return { mockGreen: 'candidateGreen', providerGreen: 'referenceGreen' }[bar] || bar;
+      },
+       
+      code: function (text) {
+        var parts = String(text == null ? '' : text).split('`');
+        if (parts.length % 2 === 0) return [{ t: parts.join('`'), code: false }];
+        return parts.map(function (t, i) { return { t: t, code: i % 2 === 1 }; })
+          .filter(function (p) { return p.t; });
+      },
+       
+      get waived() {
+        var rows = Array.isArray(this.pair.scenarios) ? this.pair.scenarios : this.divergences.concat(this.notMeasured);
+        return rows.filter(function (r) { return (r.ignored || []).length; });
+      },
+      get findingsText() {
+        var f = this.headline.findings;
+        if (!f) return '(' + this.divergences.length + ')';
+        return '(' + f.scenarios + (f.scenarios === 1 ? ' scenario' : ' scenarios')
+          + (f.differences ? ' · ' + f.differences + (f.differences === 1 ? ' difference' : ' differences') : '') + ')';
+      },
+
+       
+      editClass: function (f) {
+        return f['class'] ? f['class'] + (f.underlying ? ' (' + f.underlying + ')' : '') : '';
+      },
+       
+      findings: function (row) {
+        var by = (row.slots || {}).findings || {};
+        var out = [];
+        Object.keys(by).forEach(function (role) {
+          (by[role] || []).forEach(function (g) { out.push({ role: role, at: g.at, code: g.code }); });
+        });
+        return out;
+      },
+
+       
+       
+       
+      paritySetup: {
+        key: 'setup', title: 'What is being compared',
+        intro: 'One suite runs twice in one session, once against each live service, and the run reports every '
+          + 'place the two answers differed, each difference as an edit with a class.',
+        terms: [
+          { t: 'reference', d: 'The service being replaced. Its answers are the ones the candidate is held to.' },
+          { t: 'candidate', d: 'The service replacing it. No mock is involved, so the evidence stops at level 3.' },
+          { t: 'leg', d: 'One of the two runs: the reference leg and the candidate leg. Same suite, same scenario order, one session.' },
+          { t: 'edit class', d: 'httpStatus, nilVsAbsent, typeAnnotation, order, faultDetail or value. An ignore rule can select by class.' },
+          { t: 'operation', d: 'One operation in your contract, the unit everything here is counted in.' }
+        ]
+      },
+
       init: function () {
         var d = window.KARATE_PAIR || {};
+        if (this.isParity) {
+          document.title = this.heading;
+          this.glossary = [this.paritySetup].concat(this.glossary.slice(1));
+        }
         var tabs = [];
         if (d.coverageHref) tabs.push({ key: 'coverage', title: 'Coverage', href: d.coverageHref });
         if (d.traceabilityHref) tabs.push({ key: 'traceability', title: 'Traceability', href: d.traceabilityHref });

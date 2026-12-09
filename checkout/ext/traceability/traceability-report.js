@@ -59,8 +59,8 @@ document.addEventListener('alpine:init', function () {
       get ready() { return !!this.readiness.ready; },
        
       get state() { return this.readiness.state || (this.ready ? 'READY' : 'NOT_READY'); },
-      verdictWord: function () { return { READY: 'READY', CONDITIONAL: 'CONDITIONAL', NOT_READY: 'NOT READY' }[this.state] || 'NOT READY'; },
-      scorecardClass: function () { return { READY: 'k-sc-ready', CONDITIONAL: 'k-sc-conditional', NOT_READY: 'k-sc-block' }[this.state] || 'k-sc-block'; },
+      verdictWord: function () { return { READY: 'READY', CONDITIONAL: 'CONDITIONAL', NOT_READY: 'NOT READY', NOT_CHECKED: 'NOT CHECKED' }[this.state] || 'NOT READY'; },
+      scorecardClass: function () { return { READY: 'k-sc-ready', CONDITIONAL: 'k-sc-conditional', NOT_READY: 'k-sc-block', NOT_CHECKED: 'k-sc-conditional' }[this.state] || 'k-sc-block'; },
       get verdict() { return this.readiness.verdict || ''; },
       get blockers() { return this.readiness.blockers || []; },
       get total() { return this.reqs.length; },
@@ -127,7 +127,7 @@ document.addEventListener('alpine:init', function () {
        
        
        
-      srcUnit: function (s) { return { req: 'requirements', openapi: 'endpoints', grpc: 'methods', rules: 'rules' }[s.type] || 'items'; },
+      srcUnit: function (s) { return s.unit || 'items'; },
        
        
       srcHollow: function (s) {
@@ -208,6 +208,7 @@ document.addEventListener('alpine:init', function () {
 
       readySub: function () {
         if (this.state === 'READY') { return 'All requirements covered — no risk remains.'; }
+        if (this.state === 'NOT_CHECKED') { return 'No requirements, so nothing was assessed — author them with Requirement.write(name, markdown).'; }
         if (this.state === 'CONDITIONAL') {
           var g = (this.reqs || []).length - ((this.readiness.counts || {}).NONE || 0);
           return 'Covered core, no high-risk blocker — ' + g + ' requirement' + (g === 1 ? '' : 's') + ' not yet covered.';
