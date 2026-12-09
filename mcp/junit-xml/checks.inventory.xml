@@ -1,16 +1,16 @@
-<testsuite name="MCP — discover tools, call them, and assert both kinds of failure" tests="6" failures="0" time="0.387" skipped="0"><testcase classname="checks.inventory" name="the catalog — what the server says it can do" time="0.229"><system-out>* mcp = karate.channel(&apos;mcp&apos;)
-* id = karate.uuid().substring(0, 8)
-* response = mcp.tools()
-request: 2026-11-27T11:19:55.989Z
-1 &gt; POST http://localhost:3001/mcp
+<testsuite name="MCP — discover tools, call them, and assert both kinds of failure" tests="6" failures="0" time="0.586" skipped="0"><testcase classname="checks.inventory" name="the catalog — what the server says it can do" time="0.361"><system-out>* def mcp = karate.channel(&apos;mcp&apos;) ......................................... passed
+* def id = karate.uuid().substring(0, 8) .................................. passed
+* def response = mcp.tools() .............................................. passed
+request: 2026-12-09T12:13:28.466Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2026-07-28
 1 &gt; Mcp-Method: server/discover
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 253
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
@@ -20,7 +20,7 @@ request: 2026-11-27T11:19:55.989Z
       &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
       &quot;io.modelcontextprotocol/clientInfo&quot;: {
         &quot;name&quot;: &quot;karate&quot;,
-        &quot;version&quot;: &quot;21.5.0&quot;
+        &quot;version&quot;: &quot;21.5.1&quot;
       },
       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {
       }
@@ -28,12 +28,12 @@ request: 2026-11-27T11:19:55.989Z
   }
 }
 
-response: 35ms
-1 &lt; 400 POST http://localhost:3001/mcp
+response: 50ms
+1 &lt; 400 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; content-type: application/json
 1 &lt; content-length: 198
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 {
@@ -45,14 +45,14 @@ response: 35ms
   &quot;id&quot;: null
 }
 
-request: 2026-11-27T11:19:56.033Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.526Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 156
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 2,
@@ -63,86 +63,86 @@ request: 2026-11-27T11:19:56.033Z
     },
     &quot;clientInfo&quot;: {
       &quot;name&quot;: &quot;karate&quot;,
-      &quot;version&quot;: &quot;21.5.0&quot;
+      &quot;version&quot;: &quot;21.5.1&quot;
     }
   }
 }
 
-response: 8ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 10ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 251
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-request: 2026-11-27T11:19:56.043Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.539Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 55
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;method&quot;: &quot;notifications/initialized&quot;
 }
 
-response: 5ms
-1 &lt; 202 POST http://localhost:3001/mcp
+response: 6ms
+1 &lt; 202 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 1 &lt; Transfer-Encoding: chunked
 
-request: 2026-11-27T11:19:56.049Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.547Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 47
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 3,
   &quot;method&quot;: &quot;tools/list&quot;
 }
 
-response: 6ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 8ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 3775
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-* response.tools[*].name contains [&apos;add_item&apos;, &apos;get_item&apos;, &apos;adjust_stock&apos;, &apos;list_items&apos;, &apos;search_items&apos;, &apos;remove_item&apos;]
-* mcp.server.revision == &apos;#string&apos;
-* [&apos;modern&apos;, &apos;legacy&apos;] contains mcp.server.lane
+* match response.tools[*].name contains [&apos;add_item&apos;, &apos;get_item&apos;, &apos;adjust_stock&apos;, &apos;list_items&apos;, &apos;search_items&apos;, &apos;remove_item&apos;] . passed
+* match mcp.server.revision == &apos;#string&apos; .................................. passed
+* match [&apos;modern&apos;, &apos;legacy&apos;] contains mcp.server.lane ..................... passed
 </system-out></testcase>
-<testcase classname="checks.inventory" name="a call, and the side effect it leaves behind" time="0.035"><system-out>* mcp = karate.channel(&apos;mcp&apos;)
-* id = karate.uuid().substring(0, 8)
-* sku = &apos;WIDGET-&apos; + id
-* added = mcp.invoke(&apos;add_item&apos;, { sku: sku, name: &apos;Widget&apos;, qty: 4 })
-request: 2026-11-27T11:19:56.071Z
-1 &gt; POST http://localhost:3001/mcp
+<testcase classname="checks.inventory" name="a call, and the side effect it leaves behind" time="0.05"><system-out>* def mcp = karate.channel(&apos;mcp&apos;) ......................................... passed
+* def id = karate.uuid().substring(0, 8) .................................. passed
+* def sku = &apos;WIDGET-&apos; + id ................................................ passed
+* def added = mcp.invoke(&apos;add_item&apos;, { sku: sku, name: &apos;Widget&apos;, qty: 4 }) . passed
+request: 2026-12-09T12:13:28.574Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2026-07-28
 1 &gt; Mcp-Method: server/discover
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 253
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
@@ -152,7 +152,7 @@ request: 2026-11-27T11:19:56.071Z
       &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
       &quot;io.modelcontextprotocol/clientInfo&quot;: {
         &quot;name&quot;: &quot;karate&quot;,
-        &quot;version&quot;: &quot;21.5.0&quot;
+        &quot;version&quot;: &quot;21.5.1&quot;
       },
       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {
       }
@@ -161,11 +161,11 @@ request: 2026-11-27T11:19:56.071Z
 }
 
 response: 3ms
-1 &lt; 400 POST http://localhost:3001/mcp
+1 &lt; 400 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; content-type: application/json
 1 &lt; content-length: 198
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 {
@@ -177,14 +177,14 @@ response: 3ms
   &quot;id&quot;: null
 }
 
-request: 2026-11-27T11:19:56.075Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.579Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 156
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 2,
@@ -195,52 +195,52 @@ request: 2026-11-27T11:19:56.075Z
     },
     &quot;clientInfo&quot;: {
       &quot;name&quot;: &quot;karate&quot;,
-      &quot;version&quot;: &quot;21.5.0&quot;
+      &quot;version&quot;: &quot;21.5.1&quot;
     }
   }
 }
 
-response: 3ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 4ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 251
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-request: 2026-11-27T11:19:56.080Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.586Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 55
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;method&quot;: &quot;notifications/initialized&quot;
 }
 
 response: 2ms
-1 &lt; 202 POST http://localhost:3001/mcp
+1 &lt; 202 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 1 &lt; Transfer-Encoding: chunked
 
-request: 2026-11-27T11:19:56.084Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.592Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 138
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 3,
@@ -248,34 +248,34 @@ request: 2026-11-27T11:19:56.084Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;add_item&quot;,
     &quot;arguments&quot;: {
-      &quot;sku&quot;: &quot;WIDGET-8b3e0618&quot;,
+      &quot;sku&quot;: &quot;WIDGET-facf6768&quot;,
       &quot;name&quot;: &quot;Widget&quot;,
       &quot;qty&quot;: 4
     }
   }
 }
 
-response: 4ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 6ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* added.structuredContent == { sku: &apos;#(sku)&apos;, name: &apos;Widget&apos;, qty: 4 }
-* mcp.invoke(&apos;adjust_stock&apos;, { sku: sku, delta: -3 }).structuredContent.qty == 1
-request: 2026-11-27T11:19:56.092Z
-1 &gt; POST http://localhost:3001/mcp
+* match added.structuredContent == { sku: &apos;#(sku)&apos;, name: &apos;Widget&apos;, qty: 4 } . passed
+* match mcp.invoke(&apos;adjust_stock&apos;, { sku: sku, delta: -3 }).structuredContent.qty == 1 . passed
+request: 2026-12-09T12:13:28.604Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 129
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 4,
@@ -283,32 +283,32 @@ request: 2026-11-27T11:19:56.092Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;adjust_stock&quot;,
     &quot;arguments&quot;: {
-      &quot;sku&quot;: &quot;WIDGET-8b3e0618&quot;,
+      &quot;sku&quot;: &quot;WIDGET-facf6768&quot;,
       &quot;delta&quot;: -3
     }
   }
 }
 
 response: 4ms
-1 &lt; 200 POST http://localhost:3001/mcp
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* response = mcp.invoke(&apos;get_item&apos;, { sku: sku })
-request: 2026-11-27T11:19:56.098Z
-1 &gt; POST http://localhost:3001/mcp
+* def response = mcp.invoke(&apos;get_item&apos;, { sku: sku }) ..................... passed
+request: 2026-12-09T12:13:28.613Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 114
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 5,
@@ -316,37 +316,37 @@ request: 2026-11-27T11:19:56.098Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;get_item&quot;,
     &quot;arguments&quot;: {
-      &quot;sku&quot;: &quot;WIDGET-8b3e0618&quot;
+      &quot;sku&quot;: &quot;WIDGET-facf6768&quot;
     }
   }
 }
 
 response: 3ms
-1 &lt; 200 POST http://localhost:3001/mcp
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* response.structuredContent == { sku: &apos;#(sku)&apos;, name: &apos;Widget&apos;, qty: 1 }
-* karate.fromString(response.content[0].text) == { sku: &apos;#(sku)&apos;, name: &apos;Widget&apos;, qty: 1 }
+* match response.structuredContent == { sku: &apos;#(sku)&apos;, name: &apos;Widget&apos;, qty: 1 } . passed
+* match karate.fromString(response.content[0].text) == { sku: &apos;#(sku)&apos;, name: &apos;Widget&apos;, qty: 1 } . passed
 </system-out></testcase>
-<testcase classname="checks.inventory" name="a tool&apos;s own error is a result, not a failed step" time="0.017"><system-out>* mcp = karate.channel(&apos;mcp&apos;)
-* id = karate.uuid().substring(0, 8)
-* response = mcp.invoke(&apos;get_item&apos;, { sku: &apos;GHOST-&apos; + id })
-request: 2026-11-27T11:19:56.106Z
-1 &gt; POST http://localhost:3001/mcp
+<testcase classname="checks.inventory" name="a tool&apos;s own error is a result, not a failed step" time="0.032"><system-out>* def mcp = karate.channel(&apos;mcp&apos;) ......................................... passed
+* def id = karate.uuid().substring(0, 8) .................................. passed
+* def response = mcp.invoke(&apos;get_item&apos;, { sku: &apos;GHOST-&apos; + id }) ........... passed
+request: 2026-12-09T12:13:28.624Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2026-07-28
 1 &gt; Mcp-Method: server/discover
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 253
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
@@ -356,7 +356,7 @@ request: 2026-11-27T11:19:56.106Z
       &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
       &quot;io.modelcontextprotocol/clientInfo&quot;: {
         &quot;name&quot;: &quot;karate&quot;,
-        &quot;version&quot;: &quot;21.5.0&quot;
+        &quot;version&quot;: &quot;21.5.1&quot;
       },
       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {
       }
@@ -364,12 +364,12 @@ request: 2026-11-27T11:19:56.106Z
   }
 }
 
-response: 3ms
-1 &lt; 400 POST http://localhost:3001/mcp
+response: 4ms
+1 &lt; 400 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; content-type: application/json
 1 &lt; content-length: 198
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 {
@@ -381,14 +381,14 @@ response: 3ms
   &quot;id&quot;: null
 }
 
-request: 2026-11-27T11:19:56.111Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.630Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 156
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 2,
@@ -399,52 +399,52 @@ request: 2026-11-27T11:19:56.111Z
     },
     &quot;clientInfo&quot;: {
       &quot;name&quot;: &quot;karate&quot;,
-      &quot;version&quot;: &quot;21.5.0&quot;
+      &quot;version&quot;: &quot;21.5.1&quot;
     }
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 5ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 251
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-request: 2026-11-27T11:19:56.114Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.637Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 55
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;method&quot;: &quot;notifications/initialized&quot;
 }
 
-response: 1ms
-1 &lt; 202 POST http://localhost:3001/mcp
+response: 6ms
+1 &lt; 202 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 1 &lt; Transfer-Encoding: chunked
 
-request: 2026-11-27T11:19:56.118Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.647Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 113
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 3,
@@ -452,37 +452,37 @@ request: 2026-11-27T11:19:56.118Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;get_item&quot;,
     &quot;arguments&quot;: {
-      &quot;sku&quot;: &quot;GHOST-cbe96f73&quot;
+      &quot;sku&quot;: &quot;GHOST-b8d62c20&quot;
     }
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 5ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* response.isError == true
-* response.content[0].text == &apos;no item with sku GHOST-&apos; + id
+* match response.isError == true .......................................... passed
+* match response.content[0].text == &apos;no item with sku GHOST-&apos; + id ........ passed
 </system-out></testcase>
-<testcase classname="checks.inventory" name="a protocol error is data, through the raw primitive" time="0.026"><system-out>* mcp = karate.channel(&apos;mcp&apos;)
-* id = karate.uuid().substring(0, 8)
-* mcp.connect()
-request: 2026-11-27T11:19:56.123Z
-1 &gt; POST http://localhost:3001/mcp
+<testcase classname="checks.inventory" name="a protocol error is data, through the raw primitive" time="0.04"><system-out>* def mcp = karate.channel(&apos;mcp&apos;) ......................................... passed
+* def id = karate.uuid().substring(0, 8) .................................. passed
+* mcp.connect() ........................................................... passed
+request: 2026-12-09T12:13:28.657Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2026-07-28
 1 &gt; Mcp-Method: server/discover
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 253
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
@@ -492,7 +492,7 @@ request: 2026-11-27T11:19:56.123Z
       &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
       &quot;io.modelcontextprotocol/clientInfo&quot;: {
         &quot;name&quot;: &quot;karate&quot;,
-        &quot;version&quot;: &quot;21.5.0&quot;
+        &quot;version&quot;: &quot;21.5.1&quot;
       },
       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {
       }
@@ -500,12 +500,12 @@ request: 2026-11-27T11:19:56.123Z
   }
 }
 
-response: 2ms
-1 &lt; 400 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 400 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; content-type: application/json
 1 &lt; content-length: 198
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 {
@@ -517,14 +517,14 @@ response: 2ms
   &quot;id&quot;: null
 }
 
-request: 2026-11-27T11:19:56.128Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.663Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 156
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 2,
@@ -535,53 +535,53 @@ request: 2026-11-27T11:19:56.128Z
     },
     &quot;clientInfo&quot;: {
       &quot;name&quot;: &quot;karate&quot;,
-      &quot;version&quot;: &quot;21.5.0&quot;
+      &quot;version&quot;: &quot;21.5.1&quot;
     }
   }
 }
 
-response: 3ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 4ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 251
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-request: 2026-11-27T11:19:56.132Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.669Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 55
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;method&quot;: &quot;notifications/initialized&quot;
 }
 
-response: 2ms
-1 &lt; 202 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 202 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 1 &lt; Transfer-Encoding: chunked
 
-* response = mcp.call(&apos;resources/read&apos;, { uri: &apos;inventory://nope&apos; })
-request: 2026-11-27T11:19:56.135Z
-1 &gt; POST http://localhost:3001/mcp
+* def response = mcp.call(&apos;resources/read&apos;, { uri: &apos;inventory://nope&apos; }) .. passed
+request: 2026-12-09T12:13:28.674Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 89
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 3,
@@ -591,27 +591,27 @@ request: 2026-11-27T11:19:56.135Z
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 4ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 137
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-* response.body.error.code == -32602
-* mcp.call(&apos;tools/call&apos;, { name: &apos;add_item&apos;, arguments: {} }).body.result.isError == true
-request: 2026-11-27T11:19:56.140Z
-1 &gt; POST http://localhost:3001/mcp
+* match response.body.error.code == -32602 ................................ passed
+* match mcp.call(&apos;tools/call&apos;, { name: &apos;add_item&apos;, arguments: {} }).body.result.isError == true . passed
+request: 2026-12-09T12:13:28.681Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 91
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 4,
@@ -623,26 +623,26 @@ request: 2026-11-27T11:19:56.140Z
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* unknown = mcp.call(&apos;tools/call&apos;, { name: &apos;no_such_tool&apos;, arguments: {} })
-request: 2026-11-27T11:19:56.145Z
-1 &gt; POST http://localhost:3001/mcp
+* def unknown = mcp.call(&apos;tools/call&apos;, { name: &apos;no_such_tool&apos;, arguments: {} }) . passed
+request: 2026-12-09T12:13:28.688Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 95
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 5,
@@ -655,30 +655,30 @@ request: 2026-11-27T11:19:56.145Z
 }
 
 response: 3ms
-1 &lt; 200 POST http://localhost:3001/mcp
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 156
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-* unknown.body.result.content[0].text == &apos;MCP error -32602: Tool no_such_tool not found&apos;
+* match unknown.body.result.content[0].text == &apos;MCP error -32602: Tool no_such_tool not found&apos; . passed
 </system-out></testcase>
-<testcase classname="checks.inventory" name="resources and prompts" time="0.029"><system-out>* mcp = karate.channel(&apos;mcp&apos;)
-* id = karate.uuid().substring(0, 8)
-* mcp.resources().resources[*].uri contains &apos;inventory://summary&apos;
-request: 2026-11-27T11:19:56.151Z
-1 &gt; POST http://localhost:3001/mcp
+<testcase classname="checks.inventory" name="resources and prompts" time="0.041"><system-out>* def mcp = karate.channel(&apos;mcp&apos;) ......................................... passed
+* def id = karate.uuid().substring(0, 8) .................................. passed
+* match mcp.resources().resources[*].uri contains &apos;inventory://summary&apos; ... passed
+request: 2026-12-09T12:13:28.697Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2026-07-28
 1 &gt; Mcp-Method: server/discover
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 253
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
@@ -688,7 +688,7 @@ request: 2026-11-27T11:19:56.151Z
       &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
       &quot;io.modelcontextprotocol/clientInfo&quot;: {
         &quot;name&quot;: &quot;karate&quot;,
-        &quot;version&quot;: &quot;21.5.0&quot;
+        &quot;version&quot;: &quot;21.5.1&quot;
       },
       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {
       }
@@ -696,12 +696,12 @@ request: 2026-11-27T11:19:56.151Z
   }
 }
 
-response: 2ms
-1 &lt; 400 POST http://localhost:3001/mcp
+response: 4ms
+1 &lt; 400 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; content-type: application/json
 1 &lt; content-length: 198
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 {
@@ -713,14 +713,14 @@ response: 2ms
   &quot;id&quot;: null
 }
 
-request: 2026-11-27T11:19:56.155Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.703Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 156
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 2,
@@ -731,104 +731,104 @@ request: 2026-11-27T11:19:56.155Z
     },
     &quot;clientInfo&quot;: {
       &quot;name&quot;: &quot;karate&quot;,
-      &quot;version&quot;: &quot;21.5.0&quot;
+      &quot;version&quot;: &quot;21.5.1&quot;
     }
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 251
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-request: 2026-11-27T11:19:56.158Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.708Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 55
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;method&quot;: &quot;notifications/initialized&quot;
 }
 
 response: 2ms
-1 &lt; 202 POST http://localhost:3001/mcp
+1 &lt; 202 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 1 &lt; Transfer-Encoding: chunked
 
-request: 2026-11-27T11:19:56.161Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.712Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 51
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 3,
   &quot;method&quot;: &quot;resources/list&quot;
 }
 
-response: 3ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 2ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 210
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-* mcp.prompts().prompts[*].name contains &apos;restock-plan&apos;
-request: 2026-11-27T11:19:56.166Z
-1 &gt; POST http://localhost:3001/mcp
+* match mcp.prompts().prompts[*].name contains &apos;restock-plan&apos; ............. passed
+request: 2026-12-09T12:13:28.718Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 49
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 4,
   &quot;method&quot;: &quot;prompts/list&quot;
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 279
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-* mcp.invoke(&apos;add_item&apos;, { sku: &apos;BOLT-&apos; + id, name: &apos;Bolt&apos;, qty: 7 })
-request: 2026-11-27T11:19:56.170Z
-1 &gt; POST http://localhost:3001/mcp
+* mcp.invoke(&apos;add_item&apos;, { sku: &apos;BOLT-&apos; + id, name: &apos;Bolt&apos;, qty: 7 }) ..... passed
+request: 2026-12-09T12:13:28.723Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 134
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 5,
@@ -836,33 +836,33 @@ request: 2026-11-27T11:19:56.170Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;add_item&quot;,
     &quot;arguments&quot;: {
-      &quot;sku&quot;: &quot;BOLT-d1e0895b&quot;,
+      &quot;sku&quot;: &quot;BOLT-d74a5dd7&quot;,
       &quot;name&quot;: &quot;Bolt&quot;,
       &quot;qty&quot;: 7
     }
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 4ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* summary = mcp.call(&apos;resources/read&apos;, { uri: &apos;inventory://summary&apos; })
-request: 2026-11-27T11:19:56.174Z
-1 &gt; POST http://localhost:3001/mcp
+* def summary = mcp.call(&apos;resources/read&apos;, { uri: &apos;inventory://summary&apos; }) . passed
+request: 2026-12-09T12:13:28.730Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 92
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 6,
@@ -872,34 +872,34 @@ request: 2026-11-27T11:19:56.174Z
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 136
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-* counts = karate.fromString(summary.body.result.contents[0].text)
-* counts.items == &apos;#number&apos;
-* counts.units &gt;= 7
+* def counts = karate.fromString(summary.body.result.contents[0].text) .... passed
+* match counts.items == &apos;#number&apos; ......................................... passed
+* assert counts.units &gt;= 7 ................................................ passed
 </system-out></testcase>
-<testcase classname="checks.inventory" name="search, and a bounded list" time="0.025"><system-out>* mcp = karate.channel(&apos;mcp&apos;)
-* id = karate.uuid().substring(0, 8)
-* sku = &apos;CABLE-&apos; + id
-* mcp.invoke(&apos;add_item&apos;, { sku: sku, name: &apos;Coax cable &apos; + id, qty: 2 })
-request: 2026-11-27T11:19:56.179Z
-1 &gt; POST http://localhost:3001/mcp
+<testcase classname="checks.inventory" name="search, and a bounded list" time="0.032"><system-out>* def mcp = karate.channel(&apos;mcp&apos;) ......................................... passed
+* def id = karate.uuid().substring(0, 8) .................................. passed
+* def sku = &apos;CABLE-&apos; + id ................................................. passed
+* mcp.invoke(&apos;add_item&apos;, { sku: sku, name: &apos;Coax cable &apos; + id, qty: 2 }) .. passed
+request: 2026-12-09T12:13:28.738Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2026-07-28
 1 &gt; Mcp-Method: server/discover
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 253
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 1,
@@ -909,7 +909,7 @@ request: 2026-11-27T11:19:56.179Z
       &quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;,
       &quot;io.modelcontextprotocol/clientInfo&quot;: {
         &quot;name&quot;: &quot;karate&quot;,
-        &quot;version&quot;: &quot;21.5.0&quot;
+        &quot;version&quot;: &quot;21.5.1&quot;
       },
       &quot;io.modelcontextprotocol/clientCapabilities&quot;: {
       }
@@ -917,12 +917,12 @@ request: 2026-11-27T11:19:56.179Z
   }
 }
 
-response: 1ms
-1 &lt; 400 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 400 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; content-type: application/json
 1 &lt; content-length: 198
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 {
@@ -934,14 +934,14 @@ response: 1ms
   &quot;id&quot;: null
 }
 
-request: 2026-11-27T11:19:56.183Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.742Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 156
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 2,
@@ -952,52 +952,52 @@ request: 2026-11-27T11:19:56.183Z
     },
     &quot;clientInfo&quot;: {
       &quot;name&quot;: &quot;karate&quot;,
-      &quot;version&quot;: &quot;21.5.0&quot;
+      &quot;version&quot;: &quot;21.5.1&quot;
     }
   }
 }
 
 response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
 1 &lt; content-length: 251
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 
-request: 2026-11-27T11:19:56.187Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.747Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 55
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;method&quot;: &quot;notifications/initialized&quot;
 }
 
-response: 1ms
-1 &lt; 202 POST http://localhost:3001/mcp
+response: 2ms
+1 &lt; 202 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Connection: keep-alive
 1 &lt; Keep-Alive: timeout=5
 1 &lt; Transfer-Encoding: chunked
 
-request: 2026-11-27T11:19:56.190Z
-1 &gt; POST http://localhost:3001/mcp
+request: 2026-12-09T12:13:28.751Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 150
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 3,
@@ -1005,33 +1005,33 @@ request: 2026-11-27T11:19:56.190Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;add_item&quot;,
     &quot;arguments&quot;: {
-      &quot;sku&quot;: &quot;CABLE-cf57e493&quot;,
-      &quot;name&quot;: &quot;Coax cable cf57e493&quot;,
+      &quot;sku&quot;: &quot;CABLE-185eeaf0&quot;,
+      &quot;name&quot;: &quot;Coax cable 185eeaf0&quot;,
       &quot;qty&quot;: 2
     }
   }
 }
 
-response: 2ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* mcp.invoke(&apos;search_items&apos;, { q: &apos;coax cable &apos; + id }).structuredContent.items[*].sku contains sku
-request: 2026-11-27T11:19:56.193Z
-1 &gt; POST http://localhost:3001/mcp
+* match mcp.invoke(&apos;search_items&apos;, { q: &apos;coax cable &apos; + id }).structuredContent.items[*].sku contains sku . passed
+request: 2026-12-09T12:13:28.757Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 120
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 4,
@@ -1039,31 +1039,31 @@ request: 2026-11-27T11:19:56.193Z
   &quot;params&quot;: {
     &quot;name&quot;: &quot;search_items&quot;,
     &quot;arguments&quot;: {
-      &quot;q&quot;: &quot;coax cable cf57e493&quot;
+      &quot;q&quot;: &quot;coax cable 185eeaf0&quot;
     }
   }
 }
 
-response: 4ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 3ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
-* mcp.invoke(&apos;list_items&apos;, { limit: &apos;1&apos; }).structuredContent.items == &apos;#[1]&apos;
-request: 2026-11-27T11:19:56.199Z
-1 &gt; POST http://localhost:3001/mcp
+* match mcp.invoke(&apos;list_items&apos;, { limit: &apos;1&apos; }).structuredContent.items == &apos;#[1]&apos; . passed
+request: 2026-12-09T12:13:28.763Z
+1 &gt; POST http://host.docker.internal:3001/mcp
 1 &gt; Accept: application/json, text/event-stream
 1 &gt; MCP-Protocol-Version: 2025-11-25
 1 &gt; Content-Type: application/json
-1 &gt; Host: localhost:3001
+1 &gt; Host: host.docker.internal:3001
 1 &gt; Content-Length: 104
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;jsonrpc&quot;: &quot;2.0&quot;,
   &quot;id&quot;: 5,
@@ -1076,14 +1076,14 @@ request: 2026-11-27T11:19:56.199Z
   }
 }
 
-response: 3ms
-1 &lt; 200 POST http://localhost:3001/mcp
+response: 2ms
+1 &lt; 200 POST http://host.docker.internal:3001/mcp
 1 &lt; X-Powered-By: Express
 1 &lt; cache-control: no-cache, no-transform
 1 &lt; connection: keep-alive
 1 &lt; content-type: text/event-stream
 1 &lt; x-accel-buffering: no
-1 &lt; Date: Fri, 27 Nov 2026 11:19:56 GMT
+1 &lt; Date: Wed, 09 Dec 2026 12:13:28 GMT
 1 &lt; Transfer-Encoding: chunked
 
 </system-out></testcase>
