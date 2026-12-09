@@ -74,10 +74,10 @@ document.addEventListener('alpine:init', function () {
       get readyState() { var r = this.readiness; return r ? (r.state || (r.ready ? 'READY' : 'NOT_READY')) : ''; },
        
       readyWord: function () {
-        return { READY: 'Ready to ship', CONDITIONAL: 'Ship with caution', NOT_READY: 'Not ready to ship' }[this.readyState] || '';
+        return { READY: 'Ready to ship', CONDITIONAL: 'Ship with caution', NOT_READY: 'Not ready to ship', NOT_CHECKED: 'Not checked' }[this.readyState] || '';
       },
       readyClass: function () {
-        return { READY: 'k-sc-ready', CONDITIONAL: 'k-sc-conditional', NOT_READY: 'k-sc-block' }[this.readyState] || '';
+        return { READY: 'k-sc-ready', CONDITIONAL: 'k-sc-conditional', NOT_READY: 'k-sc-block', NOT_CHECKED: 'k-sc-conditional' }[this.readyState] || '';
       },
        
       readyVerdict: function () { return (this.readiness && this.readiness.verdict) || ''; },
@@ -282,12 +282,21 @@ document.addEventListener('alpine:init', function () {
       },
        
        
+       
       observedStatuses: function (it) {
+        if (it.outcomes) return Object.keys(it.outcomes);
         var out = [];
         ['statusCodes', 'grpcStatuses', 'kafkaStatuses'].forEach(function (k) {
           if (it[k]) Object.keys(it[k]).forEach(function (s) { out.push(String(s)); });
         });
         return out;
+      },
+       
+      get outcomesTip() {
+        var ids = (this.data.items || []).some(function (i) { return i.outcomes; });
+        return 'the error-path (sad-path) grade — ' + (ids
+          ? 'statuses or outcomes (an operation\'s output or a declared fault) the wire actually produced, and any the contract declares that no run ever produced'
+          : 'statuses the wire actually produced, and any response codes the spec declares that no run ever produced');
       },
        
       neverProduced: function (it) { return (it.outcome && it.outcome.declaredUntested) || []; },
@@ -532,23 +541,19 @@ document.addEventListener('alpine:init', function () {
       },
 
        
-       
-      srcType: function (it) {
-        var ns = it.source, list = this.sources || [];
+      srcOf: function (it) {
+        var list = this.sources || [];
         for (var i = 0; i < list.length; i++) {
-          if (list[i].namespace === ns) return list[i].type;
+          if (list[i].namespace === it.source) return list[i];
         }
-        return ns;
+        return {};
       },
        
        
-       
-      protoBadge: function (it) {
-        var t = this.srcType(it);
-        if (t === 'grpc') return 'GRPC';
-        if (t === 'kafka') return 'KAFKA';
-        if (t === 'mcp') return 'MCP';
-        return '';
+      protoBadge: function (it) { return this.srcOf(it).badge || ''; },
+      protoTip: function (it) {
+        var b = this.protoBadge(it);
+        return b === 'GRPC' ? 'gRPC service' : b === 'KAFKA' ? 'Kafka topic' : b + ' ' + (this.srcOf(it).unit || 'items');
       },
        
       label: function (it) {

@@ -29,7 +29,7 @@
   <div class="k-coverage-ext" x-data="contractReport" x-cloak>
     <div class="k-head">
       <div>
-        <h1>Contract &mdash; mock vs provider</h1>
+        <h1 x-text="heading">Contract &mdash; mock vs provider</h1>
         <div class="k-sub"><span x-text="subtitle"></span><button
             type="button" class="k-help-q"
             title="What is contract testing? Copy the help-id — paste it into the Help tab or your AI chat"
@@ -89,7 +89,7 @@
         <h2>Next</h2>
         <ol>
           <template x-for="(a, ai) in pair.actions" :key="ai">
-            <li><b x-text="a.do"></b> <span class="k-sub" x-text="a.why"></span></li>
+            <li><b x-text="a.do"></b> <span class="k-sub"><template x-for="(s, si) in code(a.why)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></span></li>
           </template>
         </ol>
       </div>
@@ -106,7 +106,7 @@
           <span x-text="proportion.divergenceFree"></span><span class="k-axisden" x-text="' / ' + proportion.admissible + ' operations'"></span>
         </div>
         <div class="k-axisnum" x-show="!measured">&mdash;</div>
-        <div class="k-axisask" x-show="measured">Did the mock and the provider give the same answers?
+        <div class="k-axisask" x-show="measured"><span x-text="behaviourQuestion"></span>
           <span x-text="pct(proportion.value) + ' of the compared operations were divergence-free.'"></span></div>
         <div class="k-axisnote" x-show="!measured" x-text="claim.note"></div>
       </div>
@@ -136,7 +136,7 @@
           <span x-text="rungLabel(standing.rung)" :title="rungHelp(standing.rung)"></span> &mdash; the level of claim this run supports.
         </div>
         <div class="k-axisnote" x-show="withdrawn" x-text="standing.note"></div>
-        <div class="k-axisnote" x-show="!withdrawn && identityCaveat">Provider identity is not independently verified.</div>
+        <div class="k-axisnote" x-show="!withdrawn && identityCaveat" x-text="identityCaveatText"></div>
       </div>
     </div>
 
@@ -197,7 +197,7 @@
     </template>
 
     <!-- ── 4. UNEXPECTED DIFFERENCES — the findings, and the work queue on a red run ─────────────────── -->
-    <h2 x-show="!pair.absent">Unexpected differences <span class="k-muted" x-text="'(' + divergences.length + ')'"></span><span
+    <h2 x-show="!pair.absent">Unexpected differences <span class="k-muted" x-text="findingsText"></span><span
         class="k-info" @click="openGlossary('outcomes')" title="What do the outcome classes mean?">&#9432;</span></h2>
     <!-- ALL SIX classes, always. The vocabulary is the engine's (Divergence.CLASSES) and the strip is the
          one place a reader learns what a run can come back as — a zero is a real answer, and hiding it
@@ -228,22 +228,33 @@
       <div class="k-div">
         <div class="k-div-head">
           <span class="k-pill" :class="outcomeClass(d.outcome)" x-text="label(d.outcome)"></span>
-          <span class="k-div-name" x-text="d.scenario"></span>
+          <a class="k-div-name" x-show="scenarioHref(roles[0], d)" :href="scenarioHref(roles[0], d)"
+             :title="'Open this scenario in the ' + roles[0] + ' leg\'s Karate report'" x-text="d.scenario"></a>
+          <span class="k-div-name" x-show="!scenarioHref(roles[0], d)" x-text="d.scenario"></span>
+          <span class="k-leglinks" x-show="legLinks(d, '').length">
+            <template x-for="r in roles" :key="r"><a x-show="scenarioHref(r, d)" :href="scenarioHref(r, d)" x-text="r + ' report'"></a></template>
+          </span>
         </div>
         <div class="k-sub" x-show="d.detail" x-text="d.detail"></div>
         <div class="k-sub" x-show="d.confirmation">Confirmation: <span x-text="d.confirmation"></span>.</div>
-        <table x-show="(d.differences || []).length">
-          <thead><tr><th>At</th><th>Provider</th><th>Mock</th></tr></thead>
+        <table class="k-diffs" x-show="(d.differences || []).length">
+          <thead><tr><th>At</th><th x-text="roleLabels[0]"></th><th x-text="roleLabels[1]"></th></tr></thead>
           <tbody>
             <template x-for="(f, i) in (d.differences || [])" :key="i">
               <tr :class="f.ignoredBy ? 'k-ignored' : ''">
-                <td><code x-text="f.at"></code></td>
-                <td><code x-show="!absent(f.provider)" x-text="cellText(f.provider)"></code><span class="k-muted" x-show="absent(f.provider)">absent</span></td>
-                <td><code x-show="!absent(f.mock)" x-text="cellText(f.mock)"></code><span class="k-muted" x-show="absent(f.mock)">absent</span></td>
+                <td><div x-show="isParity" x-text="address(d, f.at)" :title="f.at"></div><code :class="isParity ? 'k-raw' : ''" x-text="f.at"></code><span class="k-muted" x-show="f.candidateAt && f.candidateAt !== f.at"> candidate: <code x-text="f.candidateAt"></code></span><span class="k-muted" x-show="f['class']" x-text="' ' + editClass(f)"></span><div class="k-leglinks" x-show="legLinks(d, f.at).length"><template x-for="l in legLinks(d, f.at)" :key="l.role"><a :href="l.href" :title="l.title" x-text="l.text"></a></template></div></td>
+                <td><code x-show="!absent(f[roles[0]])" x-text="cellText(f[roles[0]])" :title="cellTitle(f[roles[0]])"></code><span class="k-muted" x-show="absent(f[roles[0]])">absent</span></td>
+                <td><code x-show="!absent(f[roles[1]])" x-text="cellText(f[roles[1]])" :title="cellTitle(f[roles[1]])"></code><span class="k-muted" x-show="absent(f[roles[1]])">absent</span></td>
               </tr>
             </template>
           </tbody>
         </table>
+        <template x-for="(n, ni) in ((d.slots || {}).notCompared || [])" :key="'nc' + ni">
+          <div class="k-sub">Not compared: <code x-text="n.at"></code> <code x-show="n.name" x-text="n.name"></code> &mdash; <span x-text="n.reason"></span></div>
+        </template>
+        <template x-for="(g, gi) in findings(d)" :key="'fd' + gi">
+          <div class="k-sub">Schema finding on the <span x-text="g.role"></span> leg (no edit): <code x-text="g.at"></code> &mdash; <span x-text="g.code"></span></div>
+        </template>
       </div>
     </template>
 
@@ -259,21 +270,24 @@
         <ul>
           <template x-for="(n, ni) in notMeasured" :key="(n.slug || n.scenario) + '#' + ni">
             <li>
-              <b x-text="n.scenario"></b> (<code x-text="n.cause"></code>) &mdash; <span x-text="n.detail"></span>
+              <a x-show="scenarioHref(roles[0], n)" :href="scenarioHref(roles[0], n)"><b x-text="n.scenario"></b></a><b x-show="!scenarioHref(roles[0], n)" x-text="n.scenario"></b> (<code x-text="n.cause"></code>) &mdash; <span x-text="n.detail"></span>
               <!-- a preconditionMismatch row's own detail says READ THE DIFFERENCES ON THIS ROW, so the
                    page may not be the surface that withholds them -->
-              <table x-show="(n.differences || []).length">
-                <thead><tr><th>At</th><th>Provider</th><th>Mock</th></tr></thead>
+              <table class="k-diffs" x-show="(n.differences || []).length">
+                <thead><tr><th>At</th><th x-text="roleLabels[0]"></th><th x-text="roleLabels[1]"></th></tr></thead>
                 <tbody>
                   <template x-for="(f, fi) in (n.differences || [])" :key="fi">
                     <tr :class="f.ignoredBy ? 'k-ignored' : ''">
-                      <td><code x-text="f.at"></code></td>
-                      <td><code x-show="!absent(f.provider)" x-text="cellText(f.provider)"></code><span class="k-muted" x-show="absent(f.provider)">absent</span></td>
-                      <td><code x-show="!absent(f.mock)" x-text="cellText(f.mock)"></code><span class="k-muted" x-show="absent(f.mock)">absent</span></td>
+                      <td><div x-show="isParity" x-text="address(n, f.at)" :title="f.at"></div><code :class="isParity ? 'k-raw' : ''" x-text="f.at"></code><span class="k-muted" x-show="f.candidateAt && f.candidateAt !== f.at"> candidate: <code x-text="f.candidateAt"></code></span><span class="k-muted" x-show="f['class']" x-text="' ' + editClass(f)"></span><div class="k-leglinks" x-show="legLinks(n, f.at).length"><template x-for="l in legLinks(n, f.at)" :key="l.role"><a :href="l.href" :title="l.title" x-text="l.text"></a></template></div></td>
+                      <td><code x-show="!absent(f[roles[0]])" x-text="cellText(f[roles[0]])" :title="cellTitle(f[roles[0]])"></code><span class="k-muted" x-show="absent(f[roles[0]])">absent</span></td>
+                      <td><code x-show="!absent(f[roles[1]])" x-text="cellText(f[roles[1]])" :title="cellTitle(f[roles[1]])"></code><span class="k-muted" x-show="absent(f[roles[1]])">absent</span></td>
                     </tr>
                   </template>
                 </tbody>
               </table>
+              <template x-for="(m, mi) in ((n.slots || {}).notCompared || [])" :key="'nc' + mi">
+                <div class="k-sub">Not compared: <code x-text="m.at"></code> <code x-show="m.name" x-text="m.name"></code> &mdash; <span x-text="m.reason"></span></div>
+              </template>
             </li>
           </template>
         </ul>
@@ -290,13 +304,14 @@
           owner. It does not hide the values.
         </div>
         <table>
-          <thead><tr><th>Rule</th><th>Scope</th><th>Marker</th><th>Matched</th><th>Reason</th><th>Owner</th></tr></thead>
+          <thead><tr><th>Rule</th><th x-show="isParity">Class</th><th>Scope</th><th>Marker</th><th>Matched</th><th>Reason</th><th>Owner</th></tr></thead>
           <tbody>
             <template x-for="r in (ignored.rules || [])" :key="r.id">
               <tr>
                 <td><code x-text="r.id"></code></td>
+                <td x-show="isParity"><code x-show="r['class']" x-text="r['class']"></code><span class="k-muted" x-show="!r['class']">&mdash;</span></td>
                 <td><code x-text="r.scope || ('key: ' + r.key)"></code></td>
-                <td><code x-text="r.marker"></code></td>
+                <td><code x-show="r.marker" x-text="r.marker"></code><span class="k-muted" x-show="!r.marker">&mdash;</span></td>
                 <td>
                   <span x-text="r.matched"></span>
                   <span class="k-pill k-warn" x-show="r.stale" title="This rule waived nothing in this run">stale</span>
@@ -307,7 +322,30 @@
             </template>
           </tbody>
         </table>
-        <div class="k-sub" x-text="ignored.note"></div>
+        <!-- each waived edit on its scenario, with both values as the artifact holds them -->
+        <template x-for="(w, wi) in waived" :key="(w.slug || w.scenario) + '#w' + wi">
+          <div class="k-div">
+            <div class="k-div-head">
+              <span class="k-pill" :class="outcomeClass(w.outcome)" x-text="label(w.outcome)"></span>
+              <a class="k-div-name" x-show="scenarioHref(roles[0], w)" :href="scenarioHref(roles[0], w)" x-text="w.scenario"></a>
+              <span class="k-div-name" x-show="!scenarioHref(roles[0], w)" x-text="w.scenario"></span>
+            </div>
+            <table class="k-diffs">
+              <thead><tr><th>At</th><th x-text="roleLabels[0]"></th><th x-text="roleLabels[1]"></th><th>Rule</th></tr></thead>
+              <tbody>
+                <template x-for="(f, fi) in w.ignored" :key="fi">
+                  <tr>
+                    <td><div x-show="isParity" x-text="address(w, f.at)" :title="f.at"></div><code :class="isParity ? 'k-raw' : ''" x-text="f.at"></code><span class="k-muted" x-show="f.candidateAt && f.candidateAt !== f.at"> candidate: <code x-text="f.candidateAt"></code></span><span class="k-muted" x-show="f['class']" x-text="' ' + editClass(f)"></span><div class="k-leglinks" x-show="legLinks(w, f.at).length"><template x-for="l in legLinks(w, f.at)" :key="l.role"><a :href="l.href" :title="l.title" x-text="l.text"></a></template></div></td>
+                    <td><code x-show="!absent(f[roles[0]])" x-text="cellText(f[roles[0]])" :title="cellTitle(f[roles[0]])"></code><span class="k-muted" x-show="absent(f[roles[0]])">absent</span></td>
+                    <td><code x-show="!absent(f[roles[1]])" x-text="cellText(f[roles[1]])" :title="cellTitle(f[roles[1]])"></code><span class="k-muted" x-show="absent(f[roles[1]])">absent</span></td>
+                    <td><code x-text="f.ignoredBy"></code></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </template>
+        <div class="k-sub"><template x-for="(s, si) in code(ignored.note)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></div>
       </div>
     </template>
 
@@ -319,20 +357,20 @@
       <div x-show="method">
         <!-- the quotable claim, in the artifact's own words -->
         <h3 x-show="pair.claimSentence">The claim</h3>
-        <blockquote class="k-claim" x-show="pair.claimSentence" x-text="pair.claimSentence"></blockquote>
+        <blockquote class="k-claim" x-show="pair.claimSentence"><template x-for="(s, si) in code(pair.claimSentence)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></blockquote>
         <div class="k-sub" x-show="pair.observedClaimSentence">
           What the run observed: <span x-text="pair.observedClaimSentence"></span>
         </div>
-        <div class="k-sub" x-show="claim.note" x-text="claim.note"></div>
+        <div class="k-sub" x-show="claim.note"><template x-for="(s, si) in code(claim.note)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></div>
         <div class="k-qual" x-show="claim.standing" x-text="claim.standing"></div>
 
         <!-- what the mock-header check established, and what it cannot -->
-        <h3 x-show="pair.rehearsalCheck">Provider identity</h3>
-        <div class="k-sub" x-show="pair.rehearsalCheck" x-text="pair.rehearsalCheck"></div>
+        <h3 x-show="pair.rehearsalCheck" x-text="isParity ? 'Service identity' : 'Provider identity'"></h3>
+        <div class="k-sub" x-show="pair.rehearsalCheck"><template x-for="(s, si) in code(pair.rehearsalCheck)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></div>
 
         <!-- freshness mechanics, when the pill above is all the reader saw -->
         <h3 x-show="freshness.status === 'fresh'">Freshness</h3>
-        <div class="k-sub" x-show="freshness.status === 'fresh'" x-text="freshness.note"></div>
+        <div class="k-sub" x-show="freshness.status === 'fresh'"><template x-for="(s, si) in code(freshness.note)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></div>
 
         <!-- THE LADDER. It renders the STANDING rung (`pair.rung`), never the mint-time one: a decayed
              pair holds no rung at all, and a renderer reaching past that to `claim.rungs.aggregate` would
@@ -353,8 +391,8 @@
               describe this project as it is now. The per-operation ladder below is the run's, unedited.
             </div>
             <div class="k-sub" x-show="!withdrawn && standing.means" x-text="standing.means"></div>
-            <template x-for="k in ['cappedBy', 'blockedBy', 'note', 'scope']" :key="k">
-              <div class="k-qual" x-show="!withdrawn && standing[k]" x-text="standing[k]"></div>
+            <template x-for="k in ['cappedBy', 'ceiling', 'blockedBy', 'note', 'scope']" :key="k">
+              <div class="k-qual" x-show="!withdrawn && standing[k]"><template x-for="(s, si) in code(standing[k])" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></div>
             </template>
             <div class="k-qual" x-show="!withdrawn && (standing.waivedBars || []).length">
               This level rests on a waived bar: <span x-text="waivedBarsText"></span>
@@ -364,8 +402,11 @@
               <div class="k-item">
                 <div class="k-item-head">
                   <code class="k-item-name" x-text="it.item"></code>
+                  <template x-for="r in (it.requirements || [])" :key="r.id">
+                    <span class="k-muted">realizes <code x-text="r.id"></code> <span x-text="r.title"></span></span>
+                  </template>
                   <span class="k-pill" :class="rungClass(it.rung)" x-text="rungLabel(it.rung)" :title="rungHelp(it.rung)"></span>
-                  <span class="k-muted k-item-held" x-show="it.blockedBy" x-text="'held back by ' + it.blockedBy"></span>
+                  <span class="k-muted k-item-held" x-show="it.blockedBy">held back by <template x-for="(s, si) in code(it.blockedBy)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></span>
                   <button class="k-linkbtn" @click="toggle(it.item)"
                           x-text="expanded[it.item] ? 'hide evidence' : 'evidence (' + (it.bars || []).length + ')'"></button>
                 </div>
@@ -374,7 +415,7 @@
                   <tbody>
                     <template x-for="b in (it.bars || [])" :key="b.bar">
                       <tr>
-                        <td><code x-text="b.bar"></code></td>
+                        <td><code x-text="barLabel(b.bar)" :title="b.bar"></code></td>
                         <td>
                           <span class="k-pill" :class="b.held ? (b.waived ? 'k-warn' : 'k-ok') : 'k-no'"
                                 x-text="b.held ? (b.waived ? 'waived' : 'yes') : 'no'"></span>
@@ -384,10 +425,10 @@
                             <span x-text="b.waived && b.waived.reason"></span> &mdash;
                             <span x-text="b.waived && b.waived.owner"></span>
                           </div>
-                          <div class="k-sub" x-show="!b.held && b.note" x-text="b.note"></div>
+                          <div class="k-sub" x-show="!b.held && b.note"><template x-for="(s, si) in code(b.note)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></div>
                         </td>
                         <!-- `0 of 0` reads NOT CHECKED here as everywhere else: the count IS the bar -->
-                        <td class="k-muted" x-text="b.counted"></td>
+                        <td class="k-muted"><template x-for="(s, si) in code(b.counted)" :key="si"><span><code x-show="s.code" x-text="s.t"></code><span x-show="!s.code" x-text="s.t"></span></span></template></td>
                       </tr>
                     </template>
                   </tbody>
@@ -403,6 +444,10 @@
           <span><b x-text="pair.pairId"></b></span>
           <span x-show="pair.mintedAt">run at <span x-text="pair.mintedAt"></span></span>
           <span x-show="scope.provider">provider <code x-text="scope.provider"></code></span>
+          <span x-show="scope.reference">reference <code x-text="scope.reference"></code></span>
+          <span x-show="scope.candidate">candidate <code x-text="scope.candidate"></code></span>
+          <template x-for="r in roles" :key="'leg' + r"><span x-show="summaryHref(r)"><a :href="summaryHref(r)" x-text="r + ' leg report'"></a></span></template>
+          <span x-show="scope.wsdl">wsdl <code x-text="wsdlText"></code></span>
           <span x-show="scope.providerEnv">env <code x-text="scope.providerEnv"></code></span>
           <span x-show="scope.profile">profile <code x-text="scope.profile"></code></span>
           <span x-show="pair.evidenceFile">evidence <code x-text="pair.evidenceFile"></code></span>

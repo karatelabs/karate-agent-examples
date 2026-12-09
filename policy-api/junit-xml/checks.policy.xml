@@ -1,14 +1,14 @@
-<testsuite name="insurance Policy API — quote → bind → claim lifecycle (REST / OpenAPI)" tests="12" failures="0" time="0.178" skipped="0"><testcase classname="checks.policy" name="price a quote (the REST front door to the rating engine)" time="0.018"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.861Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testsuite name="insurance Policy API — quote → bind → claim lifecycle (REST / OpenAPI)" tests="12" failures="0" time="0.205" skipped="0"><testcase classname="checks.policy" name="price a quote (the REST front door to the rating engine)" time="0.02"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.188Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
 response: 2ms
-1 &lt; 200 GET http://localhost:39455/policies
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 2
@@ -16,19 +16,19 @@ response: 2ms
 [
 ]
 
-Then 200
-* row = { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40, priorClaims: false }
-* check = Rule.execute(&apos;rating&apos;, row)
-Given &apos;quotes&apos;
-And row
-When post
-request: 2026-11-27T11:20:00.871Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+* def row = { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40, priorClaims: false } . passed
+* def check = Rule.execute(&apos;rating&apos;, row) ................................. passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request row ........................................................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.197Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 72
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;COLLISION&quot;,
@@ -36,8 +36,8 @@ request: 2026-11-27T11:20:00.871Z
   &quot;priorClaims&quot;: false
 }
 
-response: 2ms
-2 &lt; 201 POST http://localhost:39455/quotes
+response: 4ms
+2 &lt; 201 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 79
@@ -49,21 +49,21 @@ response: 2ms
   &quot;currency&quot;: &quot;USD&quot;
 }
 
-Then 201
-And response contains check.output
-* check.verify(true, &apos;live /quotes matches the rulebook&apos;)
+Then status 201 ........................................................... passed
+And match response contains check.output .................................. passed
+* check.verify(true, &apos;live /quotes matches the rulebook&apos;) ................. passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="bind a policy from a quote" time="0.013"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.879Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="bind a policy from a quote" time="0.023"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.208Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 4ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 2
@@ -71,17 +71,17 @@ response: 2ms
 [
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40, priorClaims: false }
-When post
-request: 2026-11-27T11:20:00.882Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40, priorClaims: false } . passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.214Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 72
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;COLLISION&quot;,
@@ -89,8 +89,8 @@ request: 2026-11-27T11:20:00.882Z
   &quot;priorClaims&quot;: false
 }
 
-response: 1ms
-2 &lt; 201 POST http://localhost:39455/quotes
+response: 3ms
+2 &lt; 201 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 79
@@ -102,25 +102,25 @@ response: 1ms
   &quot;currency&quot;: &quot;USD&quot;
 }
 
-Then 201
-* quote = response
-Given &apos;policies&apos;
-And { quoteId: &apos;#(quote.id)&apos;, holder: &apos;Ada Lovelace&apos; }
-When post
-request: 2026-11-27T11:20:00.886Z
-3 &gt; POST http://localhost:39455/policies
-3 &gt; Content-Type: application/json
-3 &gt; Host: localhost:39455
+Then status 201 ........................................................... passed
+* def quote = response .................................................... passed
+Given path &apos;policies&apos; ..................................................... passed
+And request { quoteId: &apos;#(quote.id)&apos;, holder: &apos;Ada Lovelace&apos; } ............ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.221Z
+3 &gt; POST http://localhost:38381/policies
+3 &gt; Content-Type: application/json; charset=UTF-8
+3 &gt; Host: localhost:38381
 3 &gt; Content-Length: 44
 3 &gt; Connection: keep-alive
-3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;quoteId&quot;: &quot;pol-11&quot;,
   &quot;holder&quot;: &quot;Ada Lovelace&quot;
 }
 
-response: 3ms
-3 &lt; 201 POST http://localhost:39455/policies
+response: 4ms
+3 &lt; 201 POST http://localhost:38381/policies
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
 3 &lt; content-length: 109
@@ -134,21 +134,21 @@ response: 3ms
   &quot;status&quot;: &quot;BOUND&quot;
 }
 
-Then 201
-And response.status == &apos;BOUND&apos;
-And response.monthlyPremium == quote.monthlyPremium
+Then status 201 ........................................................... passed
+And match response.status == &apos;BOUND&apos; ...................................... passed
+And match response.monthlyPremium == quote.monthlyPremium ................. passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="bind a policy, then read it back off the list" time="0.025"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.893Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="bind a policy, then read it back off the list" time="0.025"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.232Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 5ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 2ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 111
@@ -164,17 +164,17 @@ response: 5ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;COMPREHENSIVE&apos;, driverAge: 40, priorClaims: false }
-When post
-request: 2026-11-27T11:20:00.900Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;COMPREHENSIVE&apos;, driverAge: 40, priorClaims: false } . passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.237Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 76
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;COMPREHENSIVE&quot;,
@@ -182,8 +182,8 @@ request: 2026-11-27T11:20:00.900Z
   &quot;priorClaims&quot;: false
 }
 
-response: 5ms
-2 &lt; 201 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 201 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 79
@@ -195,25 +195,25 @@ response: 5ms
   &quot;currency&quot;: &quot;USD&quot;
 }
 
-Then 201
-* quote = response
-Given &apos;policies&apos;
-And { quoteId: &apos;#(quote.id)&apos;, holder: &apos;Grace Hopper&apos; }
-When post
-request: 2026-11-27T11:20:00.907Z
-3 &gt; POST http://localhost:39455/policies
-3 &gt; Content-Type: application/json
-3 &gt; Host: localhost:39455
+Then status 201 ........................................................... passed
+* def quote = response .................................................... passed
+Given path &apos;policies&apos; ..................................................... passed
+And request { quoteId: &apos;#(quote.id)&apos;, holder: &apos;Grace Hopper&apos; } ............ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.242Z
+3 &gt; POST http://localhost:38381/policies
+3 &gt; Content-Type: application/json; charset=UTF-8
+3 &gt; Host: localhost:38381
 3 &gt; Content-Length: 44
 3 &gt; Connection: keep-alive
-3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;quoteId&quot;: &quot;pol-13&quot;,
   &quot;holder&quot;: &quot;Grace Hopper&quot;
 }
 
-response: 3ms
-3 &lt; 201 POST http://localhost:39455/policies
+response: 2ms
+3 &lt; 201 POST http://localhost:38381/policies
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
 3 &lt; content-length: 109
@@ -227,17 +227,17 @@ response: 3ms
   &quot;status&quot;: &quot;BOUND&quot;
 }
 
-Then 201
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.911Z
-4 &gt; GET http://localhost:39455/policies
-4 &gt; Host: localhost:39455
+Then status 201 ........................................................... passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.247Z
+4 &gt; GET http://localhost:38381/policies
+4 &gt; Host: localhost:38381
 4 &gt; Connection: keep-alive
-4 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+4 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
 response: 3ms
-4 &lt; 200 GET http://localhost:39455/policies
+4 &lt; 200 GET http://localhost:38381/policies
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
 4 &lt; content-length: 221
@@ -261,21 +261,21 @@ response: 3ms
   }
 ]
 
-Then 200
-And response == &apos;#array&apos;
-And response[*].holder contains &apos;Grace Hopper&apos;
+Then status 200 ........................................................... passed
+And match response == &apos;#array&apos; ............................................ passed
+And match response[*].holder contains &apos;Grace Hopper&apos; ...................... passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="fetch a missing policy is a 404" time="0.011"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.921Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="fetch a missing policy is a 404" time="0.012"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.260Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
 response: 3ms
-1 &lt; 200 GET http://localhost:39455/policies
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -299,17 +299,17 @@ response: 3ms
   }
 ]
 
-Then 200
-Given &apos;policies&apos;, &apos;does-not-exist&apos;
-When get
-request: 2026-11-27T11:20:00.925Z
-2 &gt; GET http://localhost:39455/policies/does-not-exist
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;policies&apos;, &apos;does-not-exist&apos; ................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.266Z
+2 &gt; GET http://localhost:38381/policies/does-not-exist
+2 &gt; Host: localhost:38381
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 4ms
-2 &lt; 404 GET http://localhost:39455/policies/does-not-exist
+response: 2ms
+2 &lt; 404 GET http://localhost:38381/policies/does-not-exist
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 48
@@ -319,20 +319,20 @@ response: 4ms
   &quot;id&quot;: &quot;does-not-exist&quot;
 }
 
-Then 404
-And response contains { error: &apos;#string&apos; }
+Then status 404 ........................................................... passed
+And match response contains { error: &apos;#string&apos; } .......................... passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — a territory we cannot rate" time="0.009"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.934Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — a territory we cannot rate" time="0.011"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.276Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 3ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -356,25 +356,25 @@ response: 2ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;ZZ&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40 }
-When post
-request: 2026-11-27T11:20:00.937Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;ZZ&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40 } ......... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.281Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 52
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;ZZ&quot;,
   &quot;coverage&quot;: &quot;COLLISION&quot;,
   &quot;driverAge&quot;: 40
 }
 
-response: 1ms
-2 &lt; 400 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 400 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 69
@@ -384,20 +384,20 @@ response: 1ms
   &quot;field&quot;: &quot;state&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;state&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;state&apos; } ................ passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — a coverage line we do not sell" time="0.014"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.946Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — a coverage line we do not sell" time="0.012"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.290Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 3ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -421,25 +421,25 @@ response: 2ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;MARINE&apos;, driverAge: 40 }
-When post
-request: 2026-11-27T11:20:00.950Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;MARINE&apos;, driverAge: 40 } ............ passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.295Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 49
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;MARINE&quot;,
   &quot;driverAge&quot;: 40
 }
 
-response: 4ms
-2 &lt; 400 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 400 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 92
@@ -449,20 +449,20 @@ response: 4ms
   &quot;field&quot;: &quot;coverage&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;coverage&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;coverage&apos; } ............. passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — an age outside the book" time="0.011"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.962Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — an age outside the book" time="0.01"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.305Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
 response: 2ms
-1 &lt; 200 GET http://localhost:39455/policies
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -486,25 +486,25 @@ response: 2ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 17 }
-When post
-request: 2026-11-27T11:20:00.966Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 17 } ......... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.309Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 52
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;COLLISION&quot;,
   &quot;driverAge&quot;: 17
 }
 
-response: 3ms
-2 &lt; 400 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 400 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 67
@@ -514,20 +514,20 @@ response: 3ms
   &quot;field&quot;: &quot;driverAge&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;driverAge&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;driverAge&apos; } ............ passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — an age sent as a string" time="0.01"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.975Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — an age sent as a string" time="0.011"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.317Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 1ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 3ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -551,25 +551,25 @@ response: 1ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: &apos;40&apos; }
-When post
-request: 2026-11-27T11:20:00.979Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: &apos;40&apos; } ....... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.322Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 54
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;COLLISION&quot;,
   &quot;driverAge&quot;: &quot;40&quot;
 }
 
-response: 1ms
-2 &lt; 400 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 400 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 67
@@ -579,20 +579,20 @@ response: 1ms
   &quot;field&quot;: &quot;driverAge&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;driverAge&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;driverAge&apos; } ............ passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — a flag sent as a string" time="0.011"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:00.987Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="a rating input the rate book cannot price is refused — a flag sent as a string" time="0.01"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.330Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 3ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 2ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -616,17 +616,17 @@ response: 3ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40, priorClaims: &apos;true&apos; }
-When post
-request: 2026-11-27T11:20:00.992Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;COLLISION&apos;, driverAge: 40, priorClaims: &apos;true&apos; } . passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.334Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 73
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;COLLISION&quot;,
@@ -634,8 +634,8 @@ request: 2026-11-27T11:20:00.992Z
   &quot;priorClaims&quot;: &quot;true&quot;
 }
 
-response: 1ms
-2 &lt; 400 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 400 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 67
@@ -645,20 +645,20 @@ response: 1ms
   &quot;field&quot;: &quot;priorClaims&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;priorClaims&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;priorClaims&apos; } .......... passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="binding a quote that does not exist is refused" time="0.008"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:01.000Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="binding a quote that does not exist is refused" time="0.011"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.343Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 1ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 3ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -682,24 +682,24 @@ response: 1ms
   }
 ]
 
-Then 200
-Given &apos;policies&apos;
-And { quoteId: &apos;q-does-not-exist&apos;, holder: &apos;Ada Lovelace&apos; }
-When post
-request: 2026-11-27T11:20:01.003Z
-2 &gt; POST http://localhost:39455/policies
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;policies&apos; ..................................................... passed
+And request { quoteId: &apos;q-does-not-exist&apos;, holder: &apos;Ada Lovelace&apos; } ....... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.348Z
+2 &gt; POST http://localhost:38381/policies
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 54
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;quoteId&quot;: &quot;q-does-not-exist&quot;,
   &quot;holder&quot;: &quot;Ada Lovelace&quot;
 }
 
 response: 2ms
-2 &lt; 400 POST http://localhost:39455/policies
+2 &lt; 400 POST http://localhost:38381/policies
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 61
@@ -709,20 +709,20 @@ response: 2ms
   &quot;field&quot;: &quot;quoteId&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;quoteId&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;quoteId&apos; } .............. passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="a claim for nothing, against nothing, is refused" time="0.009"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:01.010Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="a claim for nothing, against nothing, is refused" time="0.011"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.357Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
-response: 2ms
-1 &lt; 200 GET http://localhost:39455/policies
+response: 1ms
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -746,24 +746,24 @@ response: 2ms
   }
 ]
 
-Then 200
-Given &apos;claims&apos;
-And { policyId: &apos;p-does-not-exist&apos;, amount: 0 }
-When post
-request: 2026-11-27T11:20:01.014Z
-2 &gt; POST http://localhost:39455/claims
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;claims&apos; ....................................................... passed
+And request { policyId: &apos;p-does-not-exist&apos;, amount: 0 } ................... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.361Z
+2 &gt; POST http://localhost:38381/claims
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 42
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;policyId&quot;: &quot;p-does-not-exist&quot;,
   &quot;amount&quot;: 0
 }
 
-response: 1ms
-2 &lt; 400 POST http://localhost:39455/claims
+response: 2ms
+2 &lt; 400 POST http://localhost:38381/claims
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 62
@@ -773,20 +773,20 @@ response: 1ms
   &quot;field&quot;: &quot;amount&quot;
 }
 
-Then 400
-And response == { error: &apos;#string&apos;, field: &apos;amount&apos; }
+Then status 400 ........................................................... passed
+And match response == { error: &apos;#string&apos;, field: &apos;amount&apos; } ............... passed
 </system-out></testcase>
-<testcase classname="checks.policy" name="file a claim against a policy" time="0.014"><system-out>* baseUrl
-Given &apos;policies&apos;
-When get
-request: 2026-11-27T11:20:01.020Z
-1 &gt; GET http://localhost:39455/policies
-1 &gt; Host: localhost:39455
+<testcase classname="checks.policy" name="file a claim against a policy" time="0.018"><system-out>* url baseUrl ............................................................. passed
+Given path &apos;policies&apos; ..................................................... passed
+When method get ........................................................... passed
+request: 2026-12-09T12:14:33.369Z
+1 &gt; GET http://localhost:38381/policies
+1 &gt; Host: localhost:38381
 1 &gt; Connection: keep-alive
-1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+1 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 
 response: 1ms
-1 &lt; 200 GET http://localhost:39455/policies
+1 &lt; 200 GET http://localhost:38381/policies
 1 &lt; Content-Type: application/json; charset=UTF-8
 1 &lt; Karate-Mock: true
 1 &lt; content-length: 221
@@ -810,17 +810,17 @@ response: 1ms
   }
 ]
 
-Then 200
-Given &apos;quotes&apos;
-And { state: &apos;CA&apos;, coverage: &apos;LIABILITY&apos;, driverAge: 40, priorClaims: false }
-When post
-request: 2026-11-27T11:20:01.023Z
-2 &gt; POST http://localhost:39455/quotes
-2 &gt; Content-Type: application/json
-2 &gt; Host: localhost:39455
+Then status 200 ........................................................... passed
+Given path &apos;quotes&apos; ....................................................... passed
+And request { state: &apos;CA&apos;, coverage: &apos;LIABILITY&apos;, driverAge: 40, priorClaims: false } . passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.373Z
+2 &gt; POST http://localhost:38381/quotes
+2 &gt; Content-Type: application/json; charset=UTF-8
+2 &gt; Host: localhost:38381
 2 &gt; Content-Length: 72
 2 &gt; Connection: keep-alive
-2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+2 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;state&quot;: &quot;CA&quot;,
   &quot;coverage&quot;: &quot;LIABILITY&quot;,
@@ -828,8 +828,8 @@ request: 2026-11-27T11:20:01.023Z
   &quot;priorClaims&quot;: false
 }
 
-response: 1ms
-2 &lt; 201 POST http://localhost:39455/quotes
+response: 2ms
+2 &lt; 201 POST http://localhost:38381/quotes
 2 &lt; Content-Type: application/json; charset=UTF-8
 2 &lt; Karate-Mock: true
 2 &lt; content-length: 78
@@ -841,25 +841,25 @@ response: 1ms
   &quot;currency&quot;: &quot;USD&quot;
 }
 
-Then 201
-* quote = response
-Given &apos;policies&apos;
-And { quoteId: &apos;#(quote.id)&apos;, holder: &apos;Katherine Johnson&apos; }
-When post
-request: 2026-11-27T11:20:01.026Z
-3 &gt; POST http://localhost:39455/policies
-3 &gt; Content-Type: application/json
-3 &gt; Host: localhost:39455
+Then status 201 ........................................................... passed
+* def quote = response .................................................... passed
+Given path &apos;policies&apos; ..................................................... passed
+And request { quoteId: &apos;#(quote.id)&apos;, holder: &apos;Katherine Johnson&apos; } ....... passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.377Z
+3 &gt; POST http://localhost:38381/policies
+3 &gt; Content-Type: application/json; charset=UTF-8
+3 &gt; Host: localhost:38381
 3 &gt; Content-Length: 49
 3 &gt; Connection: keep-alive
-3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+3 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;quoteId&quot;: &quot;pol-15&quot;,
   &quot;holder&quot;: &quot;Katherine Johnson&quot;
 }
 
 response: 2ms
-3 &lt; 201 POST http://localhost:39455/policies
+3 &lt; 201 POST http://localhost:38381/policies
 3 &lt; Content-Type: application/json; charset=UTF-8
 3 &lt; Karate-Mock: true
 3 &lt; content-length: 113
@@ -873,18 +873,18 @@ response: 2ms
   &quot;status&quot;: &quot;BOUND&quot;
 }
 
-Then 201
-* policy = response
-Given &apos;claims&apos;
-And { policyId: &apos;#(policy.id)&apos;, amount: 2500, description: &apos;rear-end collision&apos; }
-When post
-request: 2026-11-27T11:20:01.029Z
-4 &gt; POST http://localhost:39455/claims
-4 &gt; Content-Type: application/json
-4 &gt; Host: localhost:39455
+Then status 201 ........................................................... passed
+* def policy = response ................................................... passed
+Given path &apos;claims&apos; ....................................................... passed
+And request { policyId: &apos;#(policy.id)&apos;, amount: 2500, description: &apos;rear-end collision&apos; } . passed
+When method post .......................................................... passed
+request: 2026-12-09T12:14:33.381Z
+4 &gt; POST http://localhost:38381/claims
+4 &gt; Content-Type: application/json; charset=UTF-8
+4 &gt; Host: localhost:38381
 4 &gt; Content-Length: 70
 4 &gt; Connection: keep-alive
-4 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13)
+4 &gt; User-Agent: Apache-HttpClient/5.6.5 (Java/21.0.13.1)
 {
   &quot;policyId&quot;: &quot;pol-16&quot;,
   &quot;amount&quot;: 2500,
@@ -892,7 +892,7 @@ request: 2026-11-27T11:20:01.029Z
 }
 
 response: 2ms
-4 &lt; 201 POST http://localhost:39455/claims
+4 &lt; 201 POST http://localhost:38381/claims
 4 &lt; Content-Type: application/json; charset=UTF-8
 4 &lt; Karate-Mock: true
 4 &lt; content-length: 65
@@ -904,8 +904,8 @@ response: 2ms
   &quot;status&quot;: &quot;OPEN&quot;
 }
 
-Then 201
-And response.status == &apos;OPEN&apos;
-And response.policyId == policy.id
+Then status 201 ........................................................... passed
+And match response.status == &apos;OPEN&apos; ....................................... passed
+And match response.policyId == policy.id .................................. passed
 </system-out></testcase>
 </testsuite>
